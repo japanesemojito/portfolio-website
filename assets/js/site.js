@@ -26,12 +26,14 @@
     toggle.addEventListener('click', function () {
       var open = menu.classList.toggle('open');
       toggle.setAttribute('aria-expanded', open);
+      root.classList.toggle('menu-open', open);
     });
     document.addEventListener('click', function (e) {
-      if (!menu.contains(e.target)) { menu.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); }
+      if (e.isTrusted && !menu.contains(e.target)) close(); // ignore the archive stack's auto-clicks
     });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menu.classList.remove('open'); });
-    menu.querySelectorAll('.menu-links a').forEach(function (a) { a.addEventListener('click', function () { menu.classList.remove('open'); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    menu.querySelectorAll('.menu-links a').forEach(function (a) { a.addEventListener('click', close); });
+    function close() { menu.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); root.classList.remove('menu-open'); }
   }
 
   /* ---- back button: previous page on this site, otherwise home ---- */

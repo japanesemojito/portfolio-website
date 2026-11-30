@@ -123,6 +123,7 @@ p, h1, h2, h3, h4 { margin: 0; font-weight: inherit; }
 .menu.open { width: 300px; border-radius: 18px; background: var(--menu); }
 .menu.open .menu-body { grid-template-rows: 1fr; }
 .menu.open .theme-toggle { display: grid; }
+.menu-contact { display: none; }
 
 /* ---------- footer ---------- */
 .site-footer { max-width: calc(var(--wide) + 2 * var(--gutter)); margin: 0 auto; padding: 160px var(--gutter) 24px; }
@@ -249,8 +250,6 @@ html.locked body > :not(.gate) { visibility: hidden; }
 @media (max-width: 809px) {
   .topbar { top: 12px; }
   .topbar-inner { padding: 0 12px; }
-  .menu { left: 12px; transform: none; width: 160px; }
-  .menu.open { width: calc(100vw - 24px); }
   .back, .social { display: none !important; }
   .hero { min-height: 0; padding: 340px var(--gutter) 400px; align-items: flex-start; }
   .hero .t-hero { text-align: left; }
@@ -277,4 +276,49 @@ html.locked body > :not(.gate) { visibility: hidden; }
   .reel-head { gap: 24px; }
   .footer-links { gap: 14px; }
   .site-footer { padding-top: 80px; }
+}
+
+/* ---------- phone navbar (matches Framer: brand pill left, dots pill right, full-screen menu) ---------- */
+@media (max-width: 809px) {
+  .topbar-inner { display: block; height: 0; padding: 0; }
+  .menu, .menu.open { position: static; transform: none; width: auto; background: none; border-radius: 0; overflow: visible;
+    backdrop-filter: none; -webkit-backdrop-filter: none; transition: none; color: #fafafa; }
+  .menu-head { position: fixed; top: 12px; left: 12px; right: 12px; height: 35px; padding: 0; z-index: 2; pointer-events: none; }
+  .menu-head > * { pointer-events: auto; }
+  .menu-head .brand, .menu-toggle {
+    background: rgba(0, 0, 0, .25); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); color: #fafafa;
+    backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px); transition: background .3s, box-shadow .3s, opacity .3s;
+  }
+  .menu-head .brand { display: inline-flex; align-items: center; height: 34px; padding: 0 16px; border-radius: 60px; font-size: 16px; letter-spacing: -.03em; }
+  .home .menu:not(.open) .brand { opacity: 0; visibility: hidden; }
+  .menu-toggle { width: 56px; height: 35px; padding: 0; border-radius: 30px; }
+  .menu-toggle svg { width: 20px; height: 20px; }
+  .menu-toggle .m { transition: opacity .3s; }
+  .menu.open .menu-toggle .m { opacity: .15; }
+  .theme-toggle, .menu.open .theme-toggle { display: none; }
+  .menu.open .brand, .menu.open .menu-toggle { background: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .menu.open .brand { padding: 0 4px; }
+  .menu-body, .menu.open .menu-body {
+    position: fixed; inset: 0; z-index: 1; display: block; overflow-y: auto; overscroll-behavior: contain;
+    background: rgba(0, 0, 0, .68); backdrop-filter: blur(40px); -webkit-backdrop-filter: blur(40px);
+    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
+  }
+  .menu.open .menu-body { opacity: 1; visibility: visible; }
+  .menu-body > div { overflow: visible; padding: 70px 16px 40px; }
+  .menu-links { margin: 0; padding: 0 0 22px; border-bottom: 1px solid rgba(255, 255, 255, .55); }
+  .menu-links li { padding: 12px 0; }
+  .menu-links a { font-size: 55px; line-height: 60.5px; letter-spacing: -1.65px; transform: translateY(12px); opacity: 0; transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .45s, color .2s; }
+  .menu.open .menu-links a { transform: none; opacity: 1; }
+  .menu.open .menu-links li:nth-child(2) a { transition-delay: .04s; }
+  .menu.open .menu-links li:nth-child(3) a { transition-delay: .08s; }
+  .menu.open .menu-links li:nth-child(4) a { transition-delay: .12s; }
+  .menu.open .menu-links li:nth-child(5) a { transition-delay: .16s; }
+  .menu-links a:hover { transform: none; }
+  .menu-social { display: none; }
+  .menu-contact { display: block; padding-top: 40px; }
+  .menu-contact p { margin: 0 0 8px; font: 400 13px/18.2px var(--font-label); letter-spacing: .03em; text-transform: uppercase; color: rgba(250, 250, 250, .6); }
+  .menu-contact a { display: flex; align-items: center; gap: 6px; padding: 5px 0; font: 400 13px/15.6px var(--font-sans); text-transform: uppercase; text-decoration: none; color: inherit; }
+  .menu-contact svg { width: 15px; height: 15px; }
+  .book { margin: 32px 0 0; border-color: rgba(255, 255, 255, .3); color: #fafafa; }
+  html.menu-open { overflow: hidden; }
 }
