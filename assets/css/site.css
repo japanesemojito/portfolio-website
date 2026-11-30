@@ -162,16 +162,21 @@ p, h1, h2, h3, h4 { margin: 0; font-weight: inherit; }
 .projects { max-width: calc(var(--wide) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 90px; }
 .projects .row { display: flex; gap: 12px; }
 .card { position: relative; display: block; height: 450px; border-radius: 8px; overflow: hidden; text-decoration: none; color: #fafafa; isolation: isolate; }
-.card img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.8,.2,1); }
-.card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(196deg, rgba(0,0,0,0) 50%, rgba(0,0,0,.55) 100%); opacity: 0; transition: opacity .4s ease; }
-.card .info { position: absolute; left: 20px; bottom: 18px; z-index: 2; opacity: 0; transform: translateY(8px); transition: opacity .4s ease, transform .4s ease; }
+.card { --ease-out: cubic-bezier(.22, 1, .36, 1); }
+.card img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease-out); will-change: transform; }
+.card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(196deg, rgba(0,0,0,0) 50%, rgba(0,0,0,.55) 100%); opacity: 0; transition: opacity .6s var(--ease-out); }
+.card .info { position: absolute; left: 20px; bottom: 18px; z-index: 2; overflow: hidden; padding-top: 2px; }
+.card .info > * { display: block; transform: translateY(105%); opacity: 0; transition: transform .7s var(--ease-out), opacity .5s var(--ease-out); }
+.card .info > p { transform: translateY(160%); }
 .card .info .t-pixel { font-size: 24px; line-height: 1.2; }
 .card .info p { font-size: 14px; margin-top: 4px; }
 .card .go { position: absolute; left: 50%; top: 50%; z-index: 2; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; transform: scale(0); transition: transform .35s cubic-bezier(.2,.8,.2,1); pointer-events: none; }
 .card .go svg { width: 20px; height: 20px; }
 .card .nda { position: absolute; right: 16px; top: 16px; z-index: 2; width: 24px; height: 24px; color: #fff; opacity: .9; }
-.card:hover img { transform: scale(1.04); }
-.card:hover::after, .card:hover .info { opacity: 1; transform: none; }
+.card:hover img { transform: scale(1.05); }
+.card:hover::after { opacity: 1; }
+.card:hover .info > * { transform: none; opacity: 1; }
+.card:hover .info > p { transition-delay: .07s; }
 .card:hover .go { transform: scale(1); }
 
 .about { max-width: calc(var(--wide) + 2 * var(--gutter)); margin: 0 auto; padding: 440px var(--gutter) 200px; display: flex; gap: 36px; justify-content: center; align-items: flex-start; scroll-margin-top: 60px; }
@@ -255,7 +260,7 @@ html.locked body > :not(.gate) { visibility: hidden; }
   .hero .t-hero { text-align: left; }
   .projects .row { flex-direction: column; }
   .projects .row .card { flex: none !important; width: 100%; height: auto; aspect-ratio: 366 / 440; border-radius: 10px; }
-  .card .info { opacity: 1; transform: none; }
+  .card .info > *, .card .info > p { opacity: 1; transform: none; }
   .card::after { opacity: 1; }
   .card .go { display: none; }
   .about { flex-direction: column; align-items: center; padding-top: 200px; }
@@ -321,4 +326,18 @@ html.locked body > :not(.gate) { visibility: hidden; }
   .menu-contact svg { width: 15px; height: 15px; }
   .book { margin: 32px 0 0; border-color: rgba(255, 255, 255, .3); color: #fafafa; }
   html.menu-open { overflow: hidden; }
+}
+
+/* ---------- home page entrance animations (timings measured from the Framer site) ---------- */
+:root {
+  /* Framer spring, duration 1, bounce .1, as Framer actually plays it (about .75s) */
+  --spring-nav: linear(0, 0.009, 0.023, 0.084, 0.172, 0.26, 0.333, 0.417, 0.486, 0.541, 0.597, 0.674, 0.728, 0.77, 0.808, 0.841, 0.87, 0.894, 0.914, 0.931, 0.945, 0.957, 0.967, 0.975, 0.981, 0.986, 0.99, 0.993, 0.996, 0.998, 0.999, 1, 1);
+}
+@keyframes drop-in { from { opacity: 0; translate: 0 -60px; } }
+/* 1. navbar drops in from above, .5s after load */
+@media (min-width: 810px) { .home .menu { animation: drop-in .75s var(--spring-nav) .5s backwards; } }
+@media (max-width: 809px) { .home .menu-head { animation: drop-in .75s var(--spring-nav) .5s backwards; } }
+@media (hover: none) {
+  .card .info > *, .card .info > p { opacity: 1; transform: none; }
+  .card::after { opacity: 1; }
 }
