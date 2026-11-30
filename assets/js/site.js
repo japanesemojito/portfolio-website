@@ -1,0 +1,115 @@
+/* neerajprabhu.com — small amount of JS for menu, theme, scroll effects. No libraries. */
+(function () {
+  var root = document.documentElement;
+
+  /* ---- theme: follows the OS, the menu button overrides it ---- */
+  var stored = null;
+  try { stored = localStorage.getItem('theme'); } catch (e) {}
+  if (stored === 'light' || stored === 'dark') root.setAttribute('data-theme', stored);
+  function currentTheme() {
+    var t = root.getAttribute('data-theme');
+    if (t) return t;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.theme-toggle');
+    if (!b) return;
+    var next = currentTheme() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e2) {}
+  });
+
+  /* ---- menu ---- */
+  var menu = document.querySelector('.menu');
+  if (menu) {
+    var toggle = menu.querySelector('.menu-toggle');
+    toggle.addEventListener('click', function () {
+      var open = menu.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open);
+    });
+    document.addEventListener('click', function (e) {
+      if (!menu.contains(e.target)) { menu.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); }
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menu.classList.remove('open'); });
+    menu.querySelectorAll('.menu-links a').forEach(function (a) { a.addEventListener('click', function () { menu.classList.remove('open'); }); });
+  }
+
+  /* ---- back button: previous page on this site, otherwise home ---- */
+  var back = document.querySelector('.back');
+  if (back) back.addEventListener('click', function (e) {
+    if (document.referrer && document.referrer.indexOf(location.host) !== -1 && history.length > 1) { e.preventDefault(); history.back(); }
+  });
+
+  /* ---- scroll progress bar ---- */
+  var bar = document.querySelector('.progress span');
+  function onScroll() {
+    if (!bar) return;
+    var h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.setProperty('--p', h > 0 ? Math.min(1, scrollY / h) : 0);
+  }
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* ---- reveal on scroll ---- */
+  var els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  } else { els.forEach(function (el) { el.classList.add('in'); }); }
+
+  /* ---- home cards: arrow button follows the cursor ---- */
+  document.querySelectorAll('.card').forEach(function (card) {
+    var go = card.querySelector('.go');
+    if (!go) return;
+    card.addEventListener('mousemove', function (e) {
+      var r = card.getBoundingClientRect();
+      go.style.left = (e.clientX - r.left) + 'px';
+      go.style.top = (e.clientY - r.top) + 'px';
+    });
+  });
+
+  /* ---- archives: click a stack to bring the next image to the front ---- */
+  document.querySelectorAll('.stack').forEach(function (stack) {
+    var paused = false;
+    stack.addEventListener('mouseenter', function () { paused = true; });
+    stack.addEventListener('mouseleave', function () { paused = false; });
+    stack.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); stack.click(); } });
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(function () { if (!paused && !document.hidden) stack.click(); }, 2600);
+    stack.addEventListener('click', function () {
+      var items = Array.prototype.slice.call(stack.children);
+      var top = items[items.length - 1];
+      var styles = items.map(function (el) { return el.getAttribute('style'); });
+      // shift every element's slot one place: the front one goes to the back
+      stack.insertBefore(top, items[0]);
+      var now = Array.prototype.slice.call(stack.children);
+      now.forEach(function (el, i) { el.setAttribute('style', styles[i]); });
+    });
+  });
+
+  /* ---- YouTube: load the player only when clicked ---- */
+  document.querySelectorAll('.yt').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.id + '?autoplay=1&rel=0';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      f.title = b.getAttribute('aria-label') || 'YouTube video';
+      var holder = document.createElement('div');
+      holder.className = 'yt';
+      holder.appendChild(f);
+      b.replaceWith(holder);
+    });
+  });
+
+  /* ---- videos: only play while on screen ---- */
+  if ('IntersectionObserver' in window) {
+    var vio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var v = en.target;
+        if (en.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+      });
+    });
+    document.querySelectorAll('video[data-autoplay]').forEach(function (v) { vio.observe(v); });
+  }
+})();
