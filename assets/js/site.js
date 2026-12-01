@@ -100,6 +100,54 @@
     p.addEventListener('mouseleave', function () { tgt.x = .5; tgt.y = .5; tgt.h = 0; kick(); });
   });
 
+  /* ---- gallery reels: auto-scroll, slow down on hover, drag/flick to move faster ---- */
+  document.querySelectorAll('.reel').forEach(function (reel) {
+    var track = reel.querySelector('.reel-track'); if (!track) return;
+    var dur = parseFloat(getComputedStyle(track).getPropertyValue('--dur')) || 60;
+    var loop = 0, base = 0, x = 0, v = 0, hover = false, drag = null, last = 0, visible = true;
+    function measure() { loop = (track.scrollWidth + 10) / 2; base = loop / dur; if (!v) v = base; }
+    reel.classList.add('js'); measure();
+    addEventListener('resize', measure);
+    track.querySelectorAll('img').forEach(function (im) { if (!im.complete) im.addEventListener('load', measure); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(reel);
+    reel.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hover = true; });
+    reel.addEventListener('pointerleave', function () { hover = false; });
+    reel.addEventListener('pointerdown', function (e) {
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), moved: false };
+      v = 0;
+    });
+    addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.x, now = performance.now();
+      if (!drag.moved) {
+        if (Math.abs(dx) < 4) return;
+        if (e.pointerType !== 'mouse' && Math.abs(e.clientY - drag.y) > Math.abs(dx)) { drag = null; return; } // vertical scroll on touch
+        drag.moved = true; reel.classList.add('dragging');
+        try { reel.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      x -= dx; // content follows the finger
+      var dt = Math.max(1, now - drag.t) / 1000;
+      v = v * .6 + (-dx / dt) * .4; // flick speed in px/s
+      drag.x = e.clientX; drag.t = now;
+    });
+    function end() { if (!drag) return; drag = null; reel.classList.remove('dragging'); }
+    addEventListener('pointerup', end); addEventListener('pointercancel', end);
+    function frame(t) {
+      var dt = last ? Math.min(.05, (t - last) / 1000) : 0; last = t;
+      if (loop && visible && !document.hidden) {
+        if (!drag) {
+          var target = hover ? base * .25 : base;
+          v += (target - v) * Math.min(1, dt * (Math.abs(v) > base * 1.5 ? 1.8 : 4)); // flicks glide back to cruising speed
+          x += v * dt;
+        }
+        x = ((x % loop) + loop) % loop;
+        track.style.transform = 'translate3d(' + (-x).toFixed(2) + 'px,0,0)';
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  });
+
   /* ---- archives: click a stack to bring the next image to the front ---- */
   document.querySelectorAll('.stack').forEach(function (stack) {
     var paused = false;

@@ -233,11 +233,16 @@ html.locked body > :not(.gate) { visibility: hidden; }
 
 /* ---------- gallery ---------- */
 .gallery { padding: 120px 0 0; display: flex; flex-direction: column; gap: 70px; }
-.reel-head { max-width: 1160px; margin: 0 auto 20px; padding: 0 var(--gutter); display: flex; gap: 40px; color: var(--fg); }
+.reel-head { max-width: 1160px; margin: 0 auto 20px; padding: 0 max(var(--gutter) - (100vw - 1160px) / 2, 0px); display: flex; gap: 40px; color: var(--fg); }
 .reel { max-width: 1160px; margin: 0 auto; overflow: hidden; }
 .reel-track { display: flex; gap: 10px; width: max-content; animation: reel var(--dur, 60s) linear infinite; }
-.reel:hover .reel-track { animation-play-state: paused; }
+.reel.js .reel-track { animation: none; will-change: transform; }
+.reel.js { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.reel.js.dragging { cursor: grabbing; }
+.reel.js img { -webkit-user-drag: none; pointer-events: none; }
 .reel-track img { height: 592px; width: auto; object-fit: cover; flex: none; }
+.reel-track img { border-radius: 5px; }
+@supports (corner-shape: squircle) { .reel-track img { border-radius: 7px; corner-shape: squircle; } } /* iOS-style smooth corners where supported */
 @keyframes reel { to { transform: translateX(calc(-50% - 5px)); } }
 
 /* ---------- reveal on scroll ---------- */
