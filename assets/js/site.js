@@ -77,7 +77,7 @@
     stack.addEventListener('mouseenter', function () { paused = true; });
     stack.addEventListener('mouseleave', function () { paused = false; });
     stack.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); stack.click(); } });
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(function () { if (!paused && !document.hidden) stack.click(); }, 2600);
+    setInterval(function () { if (!paused && !document.hidden) stack.click(); }, 2600);
     stack.addEventListener('click', function () {
       var items = Array.prototype.slice.call(stack.children);
       var top = items[items.length - 1];
