@@ -2,6 +2,33 @@
 (function () {
   var root = document.documentElement;
 
+  /* ---- Lenis smooth scrolling (mouse wheel / trackpad; touch stays native) ---- */
+  var lenis = null;
+  if (window.Lenis) {
+    lenis = new Lenis({ lerp: .1, smoothWheel: true, autoRaf: true });
+    window.lenis = lenis;
+    // keep page still while the password screen or the phone menu is open
+    var syncStop = function () {
+      var phoneMenu = root.classList.contains('menu-open') && matchMedia('(max-width: 809px)').matches;
+      if (root.classList.contains('locked') || phoneMenu) lenis.stop(); else lenis.start();
+    };
+    // same-page links (#projects, #info) glide there too; runs after the menu has closed
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href*="#"]');
+      if (!a || e.defaultPrevented || a.target === '_blank') return;
+      var url = new URL(a.href, location.href);
+      if (url.pathname !== location.pathname || !url.hash) return;
+      var el = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+      if (!el) return;
+      e.preventDefault();
+      lenis.start();
+      lenis.scrollTo(el, { offset: -90 });
+      history.replaceState(null, '', url.hash);
+    });
+    new MutationObserver(syncStop).observe(root, { attributes: true, attributeFilter: ['class'] });
+    syncStop();
+  }
+
   /* ---- theme: follows the OS, the menu button overrides it ---- */
   var stored = null;
   try { stored = localStorage.getItem('theme'); } catch (e) {}
@@ -17,6 +44,35 @@
     var next = currentTheme() === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
     try { localStorage.setItem('theme', next); } catch (e2) {}
+  });
+
+  /* ---- page transition (wipe up) ---- */
+  function revealPage() {
+    if (!root.classList.contains('pt-enter')) return;
+    try { sessionStorage.removeItem('pt'); } catch (e) {}
+    requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('pt-reveal'); }); });
+    setTimeout(function () { root.classList.remove('pt-enter', 'pt-reveal'); }, 900);
+  }
+  revealPage();
+  addEventListener('pageshow', function (e) { // coming back via the back button: drop the cover
+    if (e.persisted) { var old = document.querySelector('.pt-panel'); if (old) old.remove(); }
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (a.target && a.target !== '_self') return;
+    if (a.hasAttribute('download')) return;
+    var url = new URL(a.href, location.href);
+    if (url.origin !== location.origin || !/^https?:$/.test(url.protocol)) return;
+    if (url.pathname === location.pathname && url.search === location.search) return; // same page (anchors)
+    e.preventDefault();
+    try { sessionStorage.setItem('pt', '1'); } catch (e2) {}
+    var panel = document.createElement('div'); panel.className = 'pt-panel'; document.body.appendChild(panel);
+    panel.getBoundingClientRect();
+    panel.classList.add('in');
+    var go = function () { location.href = url.href; };
+    panel.addEventListener('transitionend', go, { once: true });
+    setTimeout(go, 800);
   });
 
   /* ---- menu ---- */

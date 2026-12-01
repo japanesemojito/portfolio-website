@@ -16,8 +16,10 @@
 <link rel="apple-touch-icon" href="assets/img/favicon-dark.png">
 <link rel="preload" href="assets/fonts/geist-pixel.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=202612010543">
-<script defer src="assets/js/site.js?v=202612010543"></script>
+<script>try{if(sessionStorage.getItem('pt'))document.documentElement.classList.add('pt-enter')}catch(e){}</script>
+<link rel="stylesheet" href="assets/css/site.css?v=202612010548">
+<script defer src="assets/js/lenis.min.js?v=1.1.20"></script>
+<script defer src="assets/js/site.js?v=202612010548"></script>
 </head>
 <body class="home">
 <div class="progress" aria-hidden="true"><span></span></div>
@@ -32,7 +34,7 @@
           <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="5" r="2"/><circle class="m" cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle class="m" cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle class="m" cx="19" cy="12" r="2"/><circle cx="5" cy="19" r="2"/><circle class="m" cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg></button>
         </span>
       </div>
-      <div class="menu-body"><div>
+      <div class="menu-body" data-lenis-prevent><div>
         <ul class="menu-links">
           <li><a href="">Home</a></li>
           <li><a href="#projects">Projects</a></li>
