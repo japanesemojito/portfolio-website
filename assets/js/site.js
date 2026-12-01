@@ -2,6 +2,14 @@
 (function () {
   var root = document.documentElement;
 
+  /* lock the screen-height unit at load, so phone address bars showing/hiding never move the intro text */
+  var setSvh = function () { root.style.setProperty('--svh', (innerHeight / 100) + 'px'); };
+  setSvh();
+  var lastW = innerWidth;
+  addEventListener('resize', function () { // phones: only on rotation; desktops: any resize
+    if (innerWidth !== lastW || !matchMedia('(pointer: coarse)').matches) { lastW = innerWidth; setSvh(); }
+  });
+
   /* ---- Lenis smooth scrolling (mouse wheel / trackpad; touch stays native) ---- */
   var lenis = null;
   if (window.Lenis) {
