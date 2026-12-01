@@ -46,16 +46,46 @@
     try { localStorage.setItem('theme', next); } catch (e2) {}
   });
 
-  /* ---- page transition (wipe up) ---- */
-  function revealPage() {
-    if (!root.classList.contains('pt-enter')) return;
-    try { sessionStorage.removeItem('pt'); } catch (e) {}
-    requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('pt-reveal'); }); });
-    setTimeout(function () { root.classList.remove('pt-enter', 'pt-reveal'); }, 900);
+  /* ---- page transition: pixel wipe up, in the page background colour ---- */
+  function pixelWipe(mode, ms, done) { // mode 'cover' fills the screen bottom-up, 'reveal' clears it bottom-up
+    var c = document.createElement('canvas'); c.className = 'pt-canvas' + (mode === 'cover' ? ' blocking' : '');
+    var cell = innerWidth < 810 ? 18 : 26, band = .35;
+    var cols = Math.ceil(innerWidth / cell), rows = Math.ceil(innerHeight / cell);
+    c.width = cols; c.height = rows; // one canvas pixel per square, scaled up crisp
+    c.style.imageRendering = 'pixelated';
+    var ctx = c.getContext('2d'), noise = new Float32Array(cols * rows);
+    for (var k = 0; k < noise.length; k++) noise[k] = Math.random();
+    ctx.fillStyle = getComputedStyle(root).getPropertyValue('--bg').trim() || '#f8f8f8';
+    document.body.appendChild(c);
+    var ease = function (x) { return x < .5 ? 8 * x * x * x * x : 1 - Math.pow(-2 * x + 2, 4) / 2; };
+    var t0 = performance.now();
+    function draw(p) {
+      ctx.clearRect(0, 0, cols, rows);
+      var front = p * (1 + band);
+      for (var r = 0; r < rows; r++) {
+        var fromBottom = (rows - 1 - r) / Math.max(1, rows - 1);
+        for (var col = 0; col < cols; col++) {
+          var passed = fromBottom + noise[r * cols + col] * band < front;
+          if (mode === 'cover' ? passed : !passed) ctx.fillRect(col, r, 1, 1);
+        }
+      }
+    }
+    (function tick(now) {
+      var p = Math.min(1, (now - t0) / ms);
+      draw(ease(p));
+      if (p < 1) requestAnimationFrame(tick);
+      else if (mode === 'reveal') { c.remove(); if (done) done(); }
+      else if (done) done();
+    })(t0);
+    return c;
   }
-  revealPage();
-  addEventListener('pageshow', function (e) { // coming back via the back button: drop the cover
-    if (e.persisted) { var old = document.querySelector('.pt-panel'); if (old) old.remove(); }
+  if (root.classList.contains('pt-enter')) {
+    try { sessionStorage.removeItem('pt'); } catch (e) {}
+    pixelWipe('reveal', 800);
+    root.classList.remove('pt-enter');
+  }
+  addEventListener('pageshow', function (e) { // back button: drop any leftover cover
+    if (e.persisted) document.querySelectorAll('.pt-canvas').forEach(function (n) { n.remove(); });
   });
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[href]');
@@ -67,12 +97,9 @@
     if (url.pathname === location.pathname && url.search === location.search) return; // same page (anchors)
     e.preventDefault();
     try { sessionStorage.setItem('pt', '1'); } catch (e2) {}
-    var panel = document.createElement('div'); panel.className = 'pt-panel'; document.body.appendChild(panel);
-    panel.getBoundingClientRect();
-    panel.classList.add('in');
-    var go = function () { location.href = url.href; };
-    panel.addEventListener('transitionend', go, { once: true });
-    setTimeout(go, 800);
+    var gone = false, go = function () { if (!gone) { gone = true; location.href = url.href; } };
+    pixelWipe('cover', 600, go);
+    setTimeout(go, 900);
   });
 
   /* ---- menu ---- */
@@ -207,20 +234,47 @@
   /* ---- archives: click a stack to bring the next image to the front ---- */
   document.querySelectorAll('.stack').forEach(function (stack) {
     var paused = false;
+    var slots = Array.prototype.map.call(stack.children, function (el) { return el.getAttribute('style'); }); // slot i = position i
     stack.addEventListener('mouseenter', function () { paused = true; });
     stack.addEventListener('mouseleave', function () { paused = false; });
     stack.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); stack.click(); } });
-    setInterval(function () { if (!paused && !document.hidden) stack.click(); }, 2600);
+    stack._paused = function () { return paused; };
+    // show every image/video at its own aspect ratio, centred in its slot (no cropping)
+    function place(el) {
+      var i = Array.prototype.indexOf.call(stack.children, el);
+      el.setAttribute('style', slots[i]);
+      var w = el.naturalWidth || el.videoWidth || +el.getAttribute('width'), h = el.naturalHeight || el.videoHeight || +el.getAttribute('height');
+      if (!w || !h) return;
+      var sw = parseFloat(el.style.width), sh = parseFloat(el.style.height), sl = parseFloat(el.style.left), st = parseFloat(el.style.top);
+      var box = stack.getBoundingClientRect(), ratio = (w / h) * ((box.height / box.width) || 1); // aspect in % units
+      var fw = sw, fh = sw / ratio;
+      if (fh > sh) { fh = sh; fw = sh * ratio; }
+      el.style.left = (sl + (sw - fw) / 2).toFixed(2) + '%'; el.style.top = (st + (sh - fh) / 2).toFixed(2) + '%';
+      el.style.width = fw.toFixed(2) + '%'; el.style.height = fh.toFixed(2) + '%';
+    }
+    Array.prototype.forEach.call(stack.children, function (el) {
+      place(el);
+      el.addEventListener(el.tagName === 'VIDEO' ? 'loadedmetadata' : 'load', function () { place(el); });
+    });
     stack.addEventListener('click', function () {
-      var items = Array.prototype.slice.call(stack.children);
-      var top = items[items.length - 1];
-      var styles = items.map(function (el) { return el.getAttribute('style'); });
-      // shift every element's slot one place: the front one goes to the back
-      stack.insertBefore(top, items[0]);
-      var now = Array.prototype.slice.call(stack.children);
-      now.forEach(function (el, i) { el.setAttribute('style', styles[i]); });
+      stack.insertBefore(stack.lastElementChild, stack.firstElementChild); // front one goes to the back
+      Array.prototype.forEach.call(stack.children, place);
     });
   });
+
+  // auto-shuffle only the experiment that fills most of the screen (like Instagram autoplay)
+  var stacks = Array.prototype.slice.call(document.querySelectorAll('.stack'));
+  if (stacks.length) setInterval(function () {
+    if (document.hidden) return;
+    var best = null, bestArea = 0;
+    stacks.forEach(function (s) {
+      var r = s.getBoundingClientRect();
+      var w = Math.max(0, Math.min(r.right, innerWidth) - Math.max(r.left, 0));
+      var h = Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0));
+      if (w * h > bestArea) { bestArea = w * h; best = s; }
+    });
+    if (best && !best._paused()) best.click();
+  }, 2600);
 
   /* ---- YouTube: load the player only when clicked ---- */
   document.querySelectorAll('.yt').forEach(function (b) {

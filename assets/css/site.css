@@ -382,11 +382,13 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-stopped { overflow: clip; }
 .lenis.lenis-smooth iframe { pointer-events: none; }
 
-/* ---------- page transition: a panel wipes up to cover on leave, and wipes up off the new page ---------- */
-.pt-panel, html.pt-enter::after {
-  content: ""; position: fixed; inset: 0; z-index: 9999; background: var(--fg); pointer-events: none;
+/* ---------- page transition: pixel wipe in the page background colour (drawn by site.js) ---------- */
+html.pt-enter::after { content: ""; position: fixed; inset: 0; z-index: 9999; background: var(--bg); pointer-events: none; }
+.pt-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 10000; pointer-events: none; }
+.pt-canvas.blocking { pointer-events: auto; }
+
+/* Experiments: taller intro so about 30% of the first experiment peeks in at the bottom */
+.page-intro:has(+ .experiments) { box-sizing: border-box; min-height: calc(100svh - 120px - 150px); padding: 80px var(--gutter) 0; align-items: center; }
+@media (max-width: 809px) {
+  .page-intro:has(+ .experiments) { min-height: calc(100svh - var(--exp-pad, 120px) - .3 * (100vw - 2 * var(--gutter))); }
 }
-.pt-panel { transform: translateY(100%); transition: transform .6s cubic-bezier(.76, 0, .24, 1); }
-.pt-panel.in { transform: none; pointer-events: auto; }
-html.pt-enter::after { transform: none; }
-html.pt-enter.pt-reveal::after { transform: translateY(-100%); transition: transform .8s cubic-bezier(.76, 0, .24, 1); }
