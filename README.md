@@ -40,7 +40,7 @@ then open http://localhost:8000
 
 ## Password-protected projects
 
-`work/breakthrough` and `work/senti` load `assets/js/gate.js`, which shows the same password
+`work/breakthrough`, `work/senti` and `work/ceiling-fans` load `assets/js/gate.js`, which shows the same password
 screen Framer did. It is switched off until you put the SHA-256 hash of your password in that file
 (instructions are inside it). Like Framer's, it only hides the page in the browser. For real
 protection, host on Cloudflare Pages and add Cloudflare Access (free for up to 50 people) on
