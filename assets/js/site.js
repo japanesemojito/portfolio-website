@@ -71,6 +71,24 @@
     });
   });
 
+  /* ---- about photo: subtle 3D tilt toward the cursor ---- */
+  document.querySelectorAll('.polaroid').forEach(function (p) {
+    var MAX = 8; // degrees
+    p.addEventListener('mousemove', function (e) {
+      var r = p.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      p.classList.add('tilting');
+      p.style.setProperty('--ry', ((x - .5) * 2 * MAX).toFixed(2) + 'deg');
+      p.style.setProperty('--rx', ((.5 - y) * 2 * MAX).toFixed(2) + 'deg');
+      p.style.setProperty('--gx', (x * 100).toFixed(1) + '%');
+      p.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
+    });
+    p.addEventListener('mouseleave', function () {
+      p.classList.remove('tilting');
+      p.style.setProperty('--rx', '0deg'); p.style.setProperty('--ry', '0deg');
+    });
+  });
+
   /* ---- archives: click a stack to bring the next image to the front ---- */
   document.querySelectorAll('.stack').forEach(function (stack) {
     var paused = false;
