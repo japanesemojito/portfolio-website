@@ -335,9 +335,20 @@ html.locked body > :not(.gate) { visibility: hidden; }
   --spring-nav: linear(0, 0.009, 0.023, 0.084, 0.172, 0.26, 0.333, 0.417, 0.486, 0.541, 0.597, 0.674, 0.728, 0.77, 0.808, 0.841, 0.87, 0.894, 0.914, 0.931, 0.945, 0.957, 0.967, 0.975, 0.981, 0.986, 0.99, 0.993, 0.996, 0.998, 0.999, 1, 1);
 }
 @keyframes drop-in { from { opacity: 0; translate: 0 -60px; } }
-/* 1. navbar drops in from above, .5s after load */
-@media (min-width: 810px) { .home .menu { animation: drop-in .75s var(--spring-nav) .5s backwards; } }
-@media (max-width: 809px) { .home .menu-head { animation: drop-in .75s var(--spring-nav) .5s backwards; } }
+/* Home load sequence: 1. intro text  2. navbar  3. social links  4. projects */
+@keyframes intro-in { from { opacity: 0; scale: .9; } }
+@keyframes slide-left-in { from { opacity: 0; translate: 24px 0; } }
+@keyframes rise-in { from { opacity: 0; translate: 0 80px; } }
+.home .hero { animation: intro-in 2.2s cubic-bezier(.33, 1, .68, 1) .15s backwards; }
+@media (min-width: 810px) {
+  .home .menu { animation: drop-in .75s var(--spring-nav) 1.4s backwards; }
+  .home .social .icon-btn { animation: slide-left-in .8s cubic-bezier(.22, 1, .36, 1) backwards; }
+  .home .social .icon-btn:nth-child(1) { animation-delay: 1.9s; }
+  .home .social .icon-btn:nth-child(2) { animation-delay: 1.98s; }
+  .home .social .icon-btn:nth-child(3) { animation-delay: 2.06s; }
+}
+@media (max-width: 809px) { .home .menu-head { animation: drop-in .75s var(--spring-nav) 1.4s backwards; } }
+.home .projects { animation: rise-in 1.2s cubic-bezier(.22, 1, .36, 1) 2.3s backwards; }
 @media (hover: none) {
   .card .info > *, .card .info > p { opacity: 1; transform: none; }
   .card::after { opacity: 1; }
