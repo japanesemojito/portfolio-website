@@ -71,22 +71,33 @@
     });
   });
 
-  /* ---- about photo: subtle 3D tilt toward the cursor ---- */
+  /* ---- about photo: 3D tilt toward the cursor (smoothed, with moving glare and shadow) ---- */
   document.querySelectorAll('.polaroid').forEach(function (p) {
-    var MAX = 8; // degrees
+    var MAX = 8, cur = { x: .5, y: .5, h: 0 }, tgt = { x: .5, y: .5, h: 0 }, raf = 0;
+    function frame() {
+      var k = .12;
+      cur.x += (tgt.x - cur.x) * k; cur.y += (tgt.y - cur.y) * k; cur.h += (tgt.h - cur.h) * k;
+      var ry = (cur.x - .5) * 2 * MAX, rx = (.5 - cur.y) * 2 * MAX;
+      p.style.setProperty('--ry', ry.toFixed(2) + 'deg');
+      p.style.setProperty('--rx', rx.toFixed(2) + 'deg');
+      p.style.setProperty('--sc', (1 + .03 * cur.h).toFixed(4));
+      p.style.setProperty('--gx', (cur.x * 100).toFixed(1) + '%');
+      p.style.setProperty('--gy', (cur.y * 100).toFixed(1) + '%');
+      p.style.setProperty('--glare', (cur.h).toFixed(3));
+      p.style.setProperty('--shx', (-ry * 1.6).toFixed(1) + 'px');
+      p.style.setProperty('--shy', (14 + rx * 1.6 + 16 * cur.h).toFixed(1) + 'px');
+      p.style.setProperty('--sha', (.12 + .22 * cur.h).toFixed(3));
+      var moving = Math.abs(tgt.x - cur.x) + Math.abs(tgt.y - cur.y) + Math.abs(tgt.h - cur.h) > .001;
+      raf = moving ? requestAnimationFrame(frame) : 0;
+    }
+    function kick() { if (!raf) raf = requestAnimationFrame(frame); }
     p.addEventListener('mousemove', function (e) {
       var r = p.getBoundingClientRect();
-      var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      p.classList.add('tilting');
-      p.style.setProperty('--ry', ((x - .5) * 2 * MAX).toFixed(2) + 'deg');
-      p.style.setProperty('--rx', ((.5 - y) * 2 * MAX).toFixed(2) + 'deg');
-      p.style.setProperty('--gx', (x * 100).toFixed(1) + '%');
-      p.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
+      tgt.x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+      tgt.y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+      tgt.h = 1; kick();
     });
-    p.addEventListener('mouseleave', function () {
-      p.classList.remove('tilting');
-      p.style.setProperty('--rx', '0deg'); p.style.setProperty('--ry', '0deg');
-    });
+    p.addEventListener('mouseleave', function () { tgt.x = .5; tgt.y = .5; tgt.h = 0; kick(); });
   });
 
   /* ---- archives: click a stack to bring the next image to the front ---- */
