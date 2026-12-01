@@ -150,7 +150,7 @@ p, h1, h2, h3, h4 { margin: 0; font-weight: inherit; }
 .end-links a:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
 
 /* ---------- home ---------- */
-.hero { min-height: 1000px; display: flex; flex-direction: column; align-items: center; padding: 394px var(--gutter) 0; }
+.hero { min-height: 88vh; min-height: 88svh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 80px var(--gutter) 40px; box-sizing: border-box; }
 .hero .t-hero { max-width: 800px; text-align: center; }
 .marquee { width: min(800px, 100%); margin-top: 30px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); }
 .marquee-track { display: flex; width: max-content; animation: marquee 28s linear infinite; }
@@ -255,7 +255,7 @@ html.locked body > :not(.gate) { visibility: hidden; }
   .topbar { top: 12px; }
   .topbar-inner { padding: 0 12px; }
   .back, .social { display: none !important; }
-  .hero { min-height: 0; padding: 340px var(--gutter) 400px; align-items: flex-start; }
+  .hero { align-items: flex-start; padding: 80px var(--gutter) 24px; }
   .hero .t-hero { text-align: left; }
   .projects .row { flex-direction: column; }
   .projects .row .card { flex: none !important; width: 100%; height: auto; aspect-ratio: 366 / 440; border-radius: 10px; }

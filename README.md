@@ -67,3 +67,8 @@ Alternatives: Netlify (drag-and-drop the folder at app.netlify.com/drop) or GitH
    Cloudflare, which then sets the records for you.
 3. Wait until the new site loads on neerajprabhu.com (minutes to a few hours), check every page,
    then cancel the Framer plan and unpublish the Framer project.
+
+## After changing CSS or JS
+
+Browsers keep `site.css`, `site.js` and `gate.js` for a while. Each page links them with `?v=<number>`;
+change that number (on every page) when you edit those files so visitors get the new version straight away.
