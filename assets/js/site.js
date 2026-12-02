@@ -57,26 +57,48 @@
   /* ---- page transition: pixel wipe up, in the page background colour ---- */
   function pixelWipe(mode, ms, done) { // mode 'cover' fills the screen bottom-up, 'reveal' clears it bottom-up
     var c = document.createElement('canvas'); c.className = 'pt-canvas' + (mode === 'cover' ? ' blocking' : '');
-    var cell = innerWidth < 810 ? 18 : 26, band = .35;
+    var cell = innerWidth < 810 ? 8 : 11, band = .42, glow = .22; // small squares; glow = width of the coloured front
     var cols = Math.ceil(innerWidth / cell), rows = Math.ceil(innerHeight / cell);
     c.width = cols; c.height = rows; // one canvas pixel per square, scaled up crisp
     c.style.imageRendering = 'pixelated';
-    var ctx = c.getContext('2d'), noise = new Float32Array(cols * rows);
+    var ctx = c.getContext('2d'), img = ctx.createImageData(cols, rows), px = img.data, noise = new Float32Array(cols * rows);
     for (var k = 0; k < noise.length; k++) noise[k] = Math.random();
-    ctx.fillStyle = getComputedStyle(root).getPropertyValue('--bg').trim() || '#f8f8f8';
+    function rgb(s) {
+      var d = document.createElement('div'); d.style.color = s; document.body.appendChild(d);
+      var m = getComputedStyle(d).color.match(/[\d.]+/g); d.remove(); return m ? m.slice(0, 3).map(Number) : [248, 248, 248];
+    }
+    var bg = rgb(getComputedStyle(root).getPropertyValue('--bg').trim() || '#f8f8f8');
+    // gradient along the leading edge: brand pink -> violet -> teal, left to right
+    var stops = [[255, 0, 77], [124, 77, 255], [16, 145, 124]];
+    var grad = new Uint8ClampedArray(cols * 3);
+    for (var x = 0; x < cols; x++) {
+      var g = x / Math.max(1, cols - 1) * (stops.length - 1), i0 = Math.min(stops.length - 2, Math.floor(g)), f = g - i0;
+      for (var ch = 0; ch < 3; ch++) grad[x * 3 + ch] = stops[i0][ch] + (stops[i0 + 1][ch] - stops[i0][ch]) * f;
+    }
     document.body.appendChild(c);
-    var ease = function (x) { return x < .5 ? 8 * x * x * x * x : 1 - Math.pow(-2 * x + 2, 4) / 2; };
+    // smooth start and long soft landing (expo in-out, softened)
+    var ease = mode === 'cover'
+      ? function (x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+      : function (x) { return x === 1 ? 1 : 1 - Math.pow(2, -9 * x) * (1 - x * .02); };
     var t0 = performance.now();
     function draw(p) {
-      ctx.clearRect(0, 0, cols, rows);
-      var front = p * (1 + band);
+      var front = p * (1 + band + glow), o = 0;
       for (var r = 0; r < rows; r++) {
         var fromBottom = (rows - 1 - r) / Math.max(1, rows - 1);
-        for (var col = 0; col < cols; col++) {
-          var passed = fromBottom + noise[r * cols + col] * band < front;
-          if (mode === 'cover' ? passed : !passed) ctx.fillRect(col, r, 1, 1);
+        for (var col = 0; col < cols; col++, o += 4) {
+          var d = front - (fromBottom + noise[r * cols + col] * band); // > 0: the wave has passed this square
+          // cover: squares appear coloured, then settle into the background
+          // reveal: squares turn coloured, then vanish
+          var a, m; // a = opacity, m = how much of the gradient colour (0..1)
+          if (mode === 'cover') { if (d <= 0) { a = 0; m = 0; } else { a = 1; m = Math.max(0, 1 - d / glow); } }
+          else { if (d <= 0) { a = 1; m = 0; } else if (d < glow) { a = 1; m = Math.min(1, d / glow * 1.6); } else { a = 0; m = 0; } }
+          px[o] = bg[0] + (grad[col * 3] - bg[0]) * m;
+          px[o + 1] = bg[1] + (grad[col * 3 + 1] - bg[1]) * m;
+          px[o + 2] = bg[2] + (grad[col * 3 + 2] - bg[2]) * m;
+          px[o + 3] = a * 255;
         }
       }
+      ctx.putImageData(img, 0, 0);
     }
     (function tick(now) {
       var p = Math.min(1, (now - t0) / ms);
@@ -89,7 +111,7 @@
   }
   if (root.classList.contains('pt-enter')) {
     try { sessionStorage.removeItem('pt'); } catch (e) {}
-    pixelWipe('reveal', 800);
+    pixelWipe('reveal', 1050);
     root.classList.remove('pt-enter');
   }
   addEventListener('pageshow', function (e) { // back button: drop any leftover cover
@@ -106,8 +128,8 @@
     e.preventDefault();
     try { sessionStorage.setItem('pt', '1'); } catch (e2) {}
     var gone = false, go = function () { if (!gone) { gone = true; location.href = url.href; } };
-    pixelWipe('cover', 600, go);
-    setTimeout(go, 900);
+    pixelWipe('cover', 820, go);
+    setTimeout(go, 1200);
   });
 
   /* ---- menu ---- */
