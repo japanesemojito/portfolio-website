@@ -412,3 +412,24 @@ html.pt-enter::after { content: ""; position: fixed; inset: 0; z-index: 9999; ba
 /* 1px hairline around every image (as on Framer); it follows the same smooth corner */
 main img, .card, .polaroid, .stack > *, .yt { border: 1px solid var(--img-border); }
 .card img, .polaroid img { border: 0; }
+
+/* ---- cookie consent (shown only to European visitors, see analytics.js) ---- */
+.consent {
+  position: fixed; left: var(--gutter); bottom: var(--gutter); z-index: 80; max-width: 340px;
+  display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 16px; border-radius: 18px;
+  background: var(--pill); color: var(--pill-fg); font: 300 13px/1.3 var(--font-sans);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  opacity: 0; transform: translateY(12px); pointer-events: none;
+  transition: opacity .35s ease, transform .35s cubic-bezier(.2,.8,.2,1);
+}
+.consent.show { opacity: 1; transform: none; pointer-events: auto; }
+.consent p { margin: 0; }
+.consent-btns { display: flex; gap: 6px; flex: none; }
+.consent button {
+  height: 30px; padding: 0 12px; border-radius: 15px; border: 1px solid rgba(250, 250, 250, .35);
+  background: none; color: inherit; font: 400 12px var(--font-sans); cursor: pointer; transition: background .2s ease, border-color .2s ease;
+}
+.consent button:hover { border-color: rgba(250, 250, 250, .7); }
+.consent button.yes { background: var(--accent); border-color: var(--accent); color: #fff; }
+.consent button.yes:hover { background: #e60045; border-color: #e60045; }
+@media (max-width: 480px) { .consent { right: var(--gutter); max-width: none; } }
