@@ -405,3 +405,6 @@ html.pt-enter::after { content: ""; position: fixed; inset: 0; z-index: 9999; ba
 @supports (corner-shape: squircle) {
   .media, .card, .stack > *, .polaroid, .polaroid img, .reel-track img, .yt, .work img, main img { border-radius: 11px; corner-shape: squircle; }
 }
+/* home project thumbnails: 16px */
+.card, .projects .row .card { border-radius: 16px; }
+@supports (corner-shape: squircle) { .card, .projects .row .card { border-radius: 22px; corner-shape: squircle; } }
