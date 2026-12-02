@@ -4,7 +4,7 @@
    - Outbound link clicks, scrolls and file downloads come from GA's Enhanced measurement (on by default).
    - Email link clicks are sent as an "email_click" event. */
 (function () {
-  var GA_ID = 'G-XXXXXXXXXX'; // Measurement ID from analytics.google.com
+  var GA_ID = 'G-CT3P94QQZY'; // Measurement ID from analytics.google.com
   var KEY = 'consent';        // localStorage: 'granted' | 'denied'
   var EU = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL',
             'PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
