@@ -55,6 +55,7 @@
   });
 
   /* ---- page transition: pixel wipe up, in the page background colour ---- */
+  var WIPE_MS = 900; // leaving and arriving use the same length and easing
   function pixelWipe(mode, ms, done) { // mode 'cover' fills the screen bottom-up, 'reveal' clears it bottom-up
     var c = document.createElement('canvas'); c.className = 'pt-canvas' + (mode === 'cover' ? ' blocking' : '');
     var cell = innerWidth < 810 ? 9 : 12, band = .42, glow = .24; // glow = how long a square stays pink
@@ -78,13 +79,11 @@
     var bgFill = fills[0], gap = 1.5, rad = Math.min(3.5, cell / 3);
     var round = !!CanvasRenderingContext2D.prototype.roundRect;
     document.body.appendChild(c);
-    var ease = mode === 'cover'
-      ? function (x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; } // smooth in-out
-      : function (x) { return x >= 1 ? 1 : 1 - Math.pow(2, -9 * x); };                    // quick start, long soft landing
+    var ease = function (x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }; // same smooth in-out both ways
     var t0 = performance.now();
     function draw(p) {
       ctx.clearRect(0, 0, W, H);
-      var front = p * (1 + band + glow), solid = new Path2D(), dots = [];
+      var front = p * (1 + band + glow) - (mode === 'cover' ? 0 : glow), solid = new Path2D(), dots = [];
       for (var l = 0; l <= LV; l++) dots.push(null);
       for (var r = 0; r < rows; r++) {
         var fromBottom = (rows - 1 - r) / Math.max(1, rows - 1);
@@ -93,7 +92,7 @@
           var d = front - (fromBottom + noise[r * cols + col] * band); // > 0: the wave has passed this square
           var on, m;
           if (mode === 'cover') { on = d > 0; m = on ? Math.max(0, 1 - d / glow) : 0; }
-          else { on = d < glow; m = d > 0 ? Math.min(1, d / glow * 1.6) * (1 - d / glow) * 2.2 : 0; }
+          else { on = d <= 0; m = on && d > -glow ? 1 + d / glow : 0; } // mirror of cover: square turns pink, then the pink clears
           if (!on) continue;
           var lv = Math.round(Math.min(1, m) * fade * LV);
           solid.rect(col * cell, r * cell, cell + .5, cell + .5); // background square underneath, gap-free
@@ -117,7 +116,7 @@
   }
   if (root.classList.contains('pt-enter')) {
     try { sessionStorage.removeItem('pt'); } catch (e) {}
-    pixelWipe('reveal', 1050);
+    pixelWipe('reveal', WIPE_MS);
     root.classList.remove('pt-enter');
   }
   addEventListener('pageshow', function (e) { // back button: drop any leftover cover
@@ -134,8 +133,8 @@
     e.preventDefault();
     try { sessionStorage.setItem('pt', '1'); } catch (e2) {}
     var gone = false, go = function () { if (!gone) { gone = true; location.href = url.href; } };
-    pixelWipe('cover', 820, go);
-    setTimeout(go, 1200);
+    pixelWipe('cover', WIPE_MS, go);
+    setTimeout(go, WIPE_MS + 400);
   });
 
   /* ---- menu ---- */
