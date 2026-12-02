@@ -26,18 +26,19 @@
   --page: 800px;   /* case-study column */
   --wide: 1000px;  /* home grid + footer */
   --gutter: 16px;
+  --img-border: #dedede;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #121212; --fg: #f8f8f8; --muted: #a1a1a1; --dot: #2b2b2b;
-    --pill: rgba(8, 8, 8, .75); --m-pill: rgba(0, 0, 0, .25); --menu: rgba(10, 10, 10, .95); --line: rgba(255, 255, 255, .1);
+    --pill: rgba(8, 8, 8, .75); --m-pill: rgba(0, 0, 0, .25); --menu: rgba(10, 10, 10, .95); --line: rgba(255, 255, 255, .1); --img-border: #4d4d4d;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #121212; --fg: #f8f8f8; --muted: #a1a1a1; --dot: #2b2b2b;
-  --pill: rgba(8, 8, 8, .75); --m-pill: rgba(0, 0, 0, .25); --menu: rgba(10, 10, 10, .95); --line: rgba(255, 255, 255, .1);
+  --pill: rgba(8, 8, 8, .75); --m-pill: rgba(0, 0, 0, .25); --menu: rgba(10, 10, 10, .95); --line: rgba(255, 255, 255, .1); --img-border: #4d4d4d;
   color-scheme: dark;
 }
 
@@ -400,11 +401,14 @@ html.pt-enter::after { content: ""; position: fixed; inset: 0; z-index: 9999; ba
   .page-intro { justify-content: flex-start; }
 }
 
-/* ---- every image: 8px corners, iOS-style smoothing (squircle) where the browser supports it ---- */
-.media, .card, .stack > *, .polaroid, .polaroid img, .reel-track img, .yt, .work img, main img { border-radius: 8px; overflow: hidden; }
+/* ---- every image: 12px corners, iOS-style smoothing (squircle) where the browser supports it ---- */
+.media, .card, .stack > *, .polaroid, .polaroid img, .reel-track img, .yt, .work img, main img { border-radius: 12px; overflow: hidden; }
 @supports (corner-shape: squircle) {
-  .media, .card, .stack > *, .polaroid, .polaroid img, .reel-track img, .yt, .work img, main img { border-radius: 11px; corner-shape: squircle; }
+  .media, .card, .stack > *, .polaroid, .polaroid img, .reel-track img, .yt, .work img, main img { border-radius: 17px; corner-shape: squircle; }
 }
 /* home project thumbnails: 16px */
 .card, .projects .row .card { border-radius: 16px; }
 @supports (corner-shape: squircle) { .card, .projects .row .card { border-radius: 22px; corner-shape: squircle; } }
+/* 1px hairline around every image (as on Framer); it follows the same smooth corner */
+main img, .card, .polaroid, .stack > *, .yt { border: 1px solid var(--img-border); }
+.card img, .polaroid img { border: 0; }
