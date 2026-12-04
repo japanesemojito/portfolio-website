@@ -55,10 +55,10 @@
   });
 
   /* ---- page transition: pixel wipe up, in the page background colour ---- */
-  var WIPE_MS = 900; // leaving and arriving use the same length and easing
+  var WIPE_MS = 1500; // leaving and arriving use the same length and easing
   function pixelWipe(mode, ms, done) { // mode 'cover' fills the screen bottom-up, 'reveal' clears it bottom-up
     var c = document.createElement('canvas'); c.className = 'pt-canvas' + (mode === 'cover' ? ' blocking' : '');
-    var cell = innerWidth < 810 ? 9 : 12, band = .42, glow = .24; // glow = how long a square stays pink
+    var cell = 6, band = .42, glow = .24; // glow = extra time for the wave to finish
     var dpr = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight;
     var cols = Math.ceil(W / cell), rows = Math.ceil(H / cell);
     c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
@@ -70,40 +70,21 @@
       var m = getComputedStyle(d).color.match(/[\d.]+/g); d.remove(); return m ? m.slice(0, 3).map(Number) : [248, 248, 248];
     }
     var cs = getComputedStyle(root);
-    var bg = rgb(cs.getPropertyValue('--bg').trim() || '#f8f8f8'), pink = rgb(cs.getPropertyValue('--accent').trim() || '#ff004d');
-    var LV = 14, fills = []; // pink -> background in LV steps
-    for (var l = 0; l <= LV; l++) {
-      var f = l / LV;
-      fills.push('rgb(' + [0, 1, 2].map(function (i) { return Math.round(bg[i] + (pink[i] - bg[i]) * f); }).join(',') + ')');
-    }
-    var bgFill = fills[0], gap = 1.5, rad = Math.min(3.5, cell / 3);
-    var round = !!CanvasRenderingContext2D.prototype.roundRect;
+    var bgFill = 'rgb(' + rgb(cs.getPropertyValue('--bg').trim() || '#f8f8f8').join(',') + ')'; // background colour only, no accent
     document.body.appendChild(c);
     var ease = function (x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }; // same smooth in-out both ways
     var t0 = performance.now();
     function draw(p) {
       ctx.clearRect(0, 0, W, H);
-      var front = p * (1 + band + glow) - (mode === 'cover' ? 0 : glow), solid = new Path2D(), dots = [];
-      for (var l = 0; l <= LV; l++) dots.push(null);
+      var front = p * (1 + band + glow) - (mode === 'cover' ? 0 : glow), solid = new Path2D();
       for (var r = 0; r < rows; r++) {
         var fromBottom = (rows - 1 - r) / Math.max(1, rows - 1);
-        var fade = Math.pow(1 - fromBottom, 1.1); // full pink at the bottom, none towards the top
         for (var col = 0; col < cols; col++) {
           var d = front - (fromBottom + noise[r * cols + col] * band); // > 0: the wave has passed this square
-          var on, m;
-          if (mode === 'cover') { on = d > 0; m = on ? Math.max(0, 1 - d / glow) : 0; }
-          else { on = d <= 0; m = on && d > -glow ? 1 + d / glow : 0; } // mirror of cover: square turns pink, then the pink clears
-          if (!on) continue;
-          var lv = Math.round(Math.min(1, m) * fade * LV);
-          solid.rect(col * cell, r * cell, cell + .5, cell + .5); // background square underneath, gap-free
-          if (lv === 0) continue;
-          var path = dots[lv] || (dots[lv] = new Path2D());
-          var x = col * cell + gap / 2, y = r * cell + gap / 2, s = cell - gap;
-          if (round) path.roundRect(x, y, s, s, rad); else path.rect(x, y, s, s);
+          if (mode === 'cover' ? d > 0 : d <= 0) solid.rect(col * cell, r * cell, cell + .5, cell + .5); // gap-free square
         }
       }
       ctx.fillStyle = bgFill; ctx.fill(solid);
-      for (var l = 1; l <= LV; l++) if (dots[l]) { ctx.fillStyle = fills[l]; ctx.fill(dots[l]); }
     }
     (function tick(now) {
       var p = Math.min(1, (now - t0) / ms);
