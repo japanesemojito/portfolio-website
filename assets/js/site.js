@@ -55,7 +55,7 @@
   });
 
   /* ---- page transition: smooth wipe up, in the page background colour with a soft gradient edge ---- */
-  var WIPE_MS = 2000; // leaving and arriving use the same length and easing
+  var WIPE_MS = 1500; // leaving and arriving use the same length and easing
   function pageWipe(mode, ms, done) { // mode 'cover' fills the screen bottom-up, 'reveal' clears it bottom-up
     var c = document.createElement('canvas'); c.className = 'pt-canvas' + (mode === 'cover' ? ' blocking' : '');
     var dpr = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight;
