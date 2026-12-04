@@ -54,38 +54,35 @@
     try { localStorage.setItem('theme', next); } catch (e2) {}
   });
 
-  /* ---- page transition: pixel wipe up, in the page background colour ---- */
-  var WIPE_MS = 1500; // leaving and arriving use the same length and easing
-  function pixelWipe(mode, ms, done) { // mode 'cover' fills the screen bottom-up, 'reveal' clears it bottom-up
+  /* ---- page transition: smooth wipe up, in the page background colour with a soft gradient edge ---- */
+  var WIPE_MS = 2000; // leaving and arriving use the same length and easing
+  function pageWipe(mode, ms, done) { // mode 'cover' fills the screen bottom-up, 'reveal' clears it bottom-up
     var c = document.createElement('canvas'); c.className = 'pt-canvas' + (mode === 'cover' ? ' blocking' : '');
-    var cell = 6, band = .42, glow = .24; // glow = extra time for the wave to finish
     var dpr = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight;
-    var cols = Math.ceil(W / cell), rows = Math.ceil(H / cell);
     c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
     var ctx = c.getContext('2d'); ctx.scale(dpr, dpr);
-    var noise = new Float32Array(cols * rows);
-    for (var k = 0; k < noise.length; k++) noise[k] = Math.random();
-    function rgb(s) {
-      var d = document.createElement('div'); d.style.color = s; document.body.appendChild(d);
-      var m = getComputedStyle(d).color.match(/[\d.]+/g); d.remove(); return m ? m.slice(0, 3).map(Number) : [248, 248, 248];
-    }
-    var cs = getComputedStyle(root);
-    var bgFill = 'rgb(' + rgb(cs.getPropertyValue('--bg').trim() || '#f8f8f8').join(',') + ')'; // background colour only, no accent
+    var d = document.createElement('div'); d.style.color = getComputedStyle(root).getPropertyValue('--bg').trim() || '#f8f8f8';
+    document.body.appendChild(d); var m = getComputedStyle(d).color.match(/[\d.]+/g); d.remove();
+    var rgb = m ? m.slice(0, 3).join(',') : '248,248,248';
+    var edge = Math.round(H * .45); // height of the soft gradient edge
     document.body.appendChild(c);
     var ease = function (x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }; // same smooth in-out both ways
-    var t0 = performance.now();
     function draw(p) {
       ctx.clearRect(0, 0, W, H);
-      var front = p * (1 + band + glow) - (mode === 'cover' ? 0 : glow), solid = new Path2D();
-      for (var r = 0; r < rows; r++) {
-        var fromBottom = (rows - 1 - r) / Math.max(1, rows - 1);
-        for (var col = 0; col < cols; col++) {
-          var d = front - (fromBottom + noise[r * cols + col] * band); // > 0: the wave has passed this square
-          if (mode === 'cover' ? d > 0 : d <= 0) solid.rect(col * cell, r * cell, cell + .5, cell + .5); // gap-free square
-        }
+      var y = H + edge - p * (H + 2 * edge), g; // y = the line where the solid colour ends
+      if (mode === 'cover') { // solid below y, fading out above it
+        g = ctx.createLinearGradient(0, y - edge, 0, y);
+        g.addColorStop(0, 'rgba(' + rgb + ',0)'); g.addColorStop(1, 'rgba(' + rgb + ',1)');
+        ctx.fillStyle = g; ctx.fillRect(0, y - edge, W, edge);
+        ctx.fillStyle = 'rgb(' + rgb + ')'; ctx.fillRect(0, y, W, H - y + 1);
+      } else { // solid above y, fading out below it
+        g = ctx.createLinearGradient(0, y, 0, y + edge);
+        g.addColorStop(0, 'rgba(' + rgb + ',1)'); g.addColorStop(1, 'rgba(' + rgb + ',0)');
+        ctx.fillStyle = 'rgb(' + rgb + ')'; ctx.fillRect(0, -1, W, y + 1);
+        ctx.fillStyle = g; ctx.fillRect(0, y, W, edge);
       }
-      ctx.fillStyle = bgFill; ctx.fill(solid);
     }
+    var t0 = performance.now();
     (function tick(now) {
       var p = Math.min(1, (now - t0) / ms);
       draw(ease(p));
@@ -97,7 +94,7 @@
   }
   if (root.classList.contains('pt-enter')) {
     try { sessionStorage.removeItem('pt'); } catch (e) {}
-    pixelWipe('reveal', WIPE_MS);
+    pageWipe('reveal', WIPE_MS);
     root.classList.remove('pt-enter');
   }
   addEventListener('pageshow', function (e) { // back button: drop any leftover cover
@@ -114,7 +111,7 @@
     e.preventDefault();
     try { sessionStorage.setItem('pt', '1'); } catch (e2) {}
     var gone = false, go = function () { if (!gone) { gone = true; location.href = url.href; } };
-    pixelWipe('cover', WIPE_MS, go);
+    pageWipe('cover', WIPE_MS, go);
     setTimeout(go, WIPE_MS + 400);
   });
 

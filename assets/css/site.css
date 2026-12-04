@@ -382,7 +382,7 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-stopped { overflow: clip; }
 .lenis.lenis-smooth iframe { pointer-events: none; }
 
-/* ---------- page transition: pixel wipe in the page background colour (drawn by site.js) ---------- */
+/* ---------- page transition: smooth gradient wipe in the page background colour (drawn by site.js) ---------- */
 html.pt-enter::after { content: ""; position: fixed; inset: 0; z-index: 9999; background: var(--bg); pointer-events: none; }
 .pt-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 10000; pointer-events: none; }
 .pt-canvas.blocking { pointer-events: auto; }
