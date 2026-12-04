@@ -55,10 +55,10 @@
   });
 
   /* ---- page transition: pixel wipe up, in the page background colour ---- */
-  var WIPE_MS = 1400; // leaving and arriving use the same length and easing
+  var WIPE_MS = 1500; // leaving and arriving use the same length and easing
   function pixelWipe(mode, ms, done) { // mode 'cover' fills the screen bottom-up, 'reveal' clears it bottom-up
     var c = document.createElement('canvas'); c.className = 'pt-canvas' + (mode === 'cover' ? ' blocking' : '');
-    var cell = innerWidth < 810 ? 6 : 8, band = .42, glow = .24; // glow = extra time for the wave to finish
+    var cell = 6, band = .42, glow = .24; // glow = extra time for the wave to finish
     var dpr = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight;
     var cols = Math.ceil(W / cell), rows = Math.ceil(H / cell);
     c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
