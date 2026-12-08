@@ -469,9 +469,9 @@ main img, .card, .polaroid, .stack > *, .yt { border: 1px solid var(--img-border
   /* Book a call: same button as the "See All Projects" one at the end of pages */
   .nav2-book {
     display: inline-flex; align-items: center; gap: 6px; height: 42px; padding: 0 20px 0 22px; border-radius: 21px; border: 1px solid var(--muted); color: var(--fg);
-    text-decoration: none; font: 400 20px/1 var(--font-pixel); letter-spacing: -.02em; transition: background .25s, border-color .25s, color .25s;
+    text-decoration: none; font: 500 12px/1 var(--font-label); letter-spacing: .06em; text-transform: uppercase; transition: background .25s, border-color .25s, color .25s;
   }
-  .nav2-book svg { width: 16px; height: 16px; }
+  .nav2-book svg { width: 12px; height: 12px; }
   .nav2-book .rt { height: 24px; line-height: 24px; overflow: hidden; display: inline-block; }
   .nav2-book .rt span { display: block; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
   @media (hover: hover) {
