@@ -503,3 +503,12 @@ main .info-photo img { width: 100%; height: auto; border-radius: 5px; corner-sha
   .info-page { padding: 120px 5vw 0; }
   .info-photo { width: 200px; margin-bottom: 40px; }
 }
+
+/* theme toggle (Pikaicons): moon in light mode, sun in dark mode */
+.theme-toggle .i-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .i-sun { display: inline; }
+:root[data-theme="dark"] .theme-toggle .i-moon { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .i-sun { display: inline; }
+  :root:not([data-theme="light"]) .theme-toggle .i-moon { display: none; }
+}
