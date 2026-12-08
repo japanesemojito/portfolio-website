@@ -433,3 +433,65 @@ main img, .card, .polaroid, .stack > *, .yt { border: 1px solid var(--img-border
 .consent button.yes { background: var(--accent); border-color: var(--accent); color: #fff; }
 .consent button.yes:hover { background: #e60045; border-color: #e60045; }
 @media (max-width: 480px) { .consent { right: var(--gutter); max-width: none; } }
+
+/* ==========================================================================
+   Navbar v2 (desktop): name left, pages centred, Book a call right, no pill around it.
+   Which navbar shows is set by data-nav on <html> in every page: "v2" (this one) or "v1"
+   (the centre menu pill above). Add ?nav=v1 or ?nav=v2 to any address to preview either.
+   Phones keep the v1 phone navbar in both.
+   ========================================================================== */
+.nav2 { display: none; }
+@media (min-width: 810px) {
+  html[data-nav="v2"] .topbar .back,
+  html[data-nav="v2"] .topbar .menu,
+  html[data-nav="v2"] .topbar .social { display: none; }
+  /* soft fade from the page colour so the links stay readable over scrolled content */
+  html[data-nav="v2"] .topbar::before {
+    content: ""; position: fixed; inset: 0 0 auto 0; height: 104px; z-index: -1; pointer-events: none;
+    background: linear-gradient(var(--bg) 35%, color-mix(in srgb, var(--bg) 70%, transparent) 65%, transparent);
+  }
+  html[data-nav="v2"] .topbar-inner { max-width: none; padding: 0 32px; }
+  html[data-nav="v2"] .nav2 {
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; width: 100%; height: 44px; color: var(--fg);
+  }
+  .nav2 a, .nav2 button { pointer-events: auto; }
+  .nav2-name { justify-self: start; font: 400 18px/1 var(--font-pixel); letter-spacing: -.03em; text-decoration: none; }
+  .nav2-links { display: flex; gap: 2px; margin: 0; padding: 0; list-style: none; }
+  .nav2-links a {
+    position: relative; display: flex; align-items: center; height: 32px; padding: 0 16px;
+    font: 500 12px/1 var(--font-label); letter-spacing: .06em; text-transform: uppercase; text-decoration: none;
+  }
+  /* pill outline that draws itself around the title on hover, and stays on the current page */
+  .nav2-pill { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .nav2-pill rect {
+    fill: none; stroke: currentColor; stroke-width: 1; vector-effect: non-scaling-stroke;
+    stroke-dasharray: 1 1; stroke-dashoffset: 1;
+    transition: stroke-dashoffset .4s cubic-bezier(.65, 0, .35, 1);
+  }
+  .nav2-links a[aria-current="page"] .nav2-pill rect { stroke-dashoffset: 0; transition: none; }
+  .nav2-links a:focus-visible { outline: none; }
+  .nav2-links a:focus-visible .nav2-pill rect { stroke-dashoffset: 0; }
+  @media (hover: hover) {
+    .nav2-links a:hover .nav2-pill rect { stroke-dashoffset: 0; transition-duration: .6s; }
+  }
+  .nav2-end { justify-self: end; display: flex; align-items: center; gap: 6px; }
+  .nav2 .nav2-theme { display: grid; width: 36px; height: 36px; padding: 0; color: var(--fg); }
+  .nav2-book {
+    display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 16px 0 18px; border-radius: 18px;
+    background: var(--fg); color: var(--bg); box-shadow: inset 0 0 0 1px var(--fg); text-decoration: none;
+    font: 500 12px/1 var(--font-label); letter-spacing: .06em; text-transform: uppercase;
+    transition: background-color .45s cubic-bezier(.22, 1, .36, 1), color .45s cubic-bezier(.22, 1, .36, 1);
+  }
+  .nav2-book svg { width: 12px; height: 12px; transition: transform .45s cubic-bezier(.22, 1, .36, 1); }
+  @media (hover: hover) {
+    .nav2 .nav2-theme:hover { background: var(--fg); color: var(--bg); }
+    .nav2-book:hover { background: transparent; color: var(--fg); }
+    .nav2-book:hover svg { transform: translate(2px, -2px); }
+  }
+  .home .nav2 { animation: drop-in .75s var(--spring-nav) 1.4s backwards; }
+}
+@media (min-width: 810px) and (max-width: 1023px) {
+  html[data-nav="v2"] .topbar-inner { padding: 0 20px; }
+  .nav2-links a { padding: 0 10px; }
+  .nav2-name { font-size: 16px; }
+}
