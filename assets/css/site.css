@@ -451,7 +451,7 @@ main img, .card, .polaroid, .stack > *, .yt { border: 1px solid var(--img-border
   }
   .nav2 a, .nav2 button { pointer-events: auto; }
   .nav2-name { justify-self: start; font: 400 18px/1 var(--font-pixel); letter-spacing: -.03em; text-decoration: none; }
-  .nav2-links { display: flex; gap: 14px; margin: 0; padding: 0; list-style: none; }
+  .nav2-links { display: flex; gap: 32px; margin: 0; padding: 0; list-style: none; }
   .nav2-links a {
     position: relative; display: flex; align-items: center; height: 34px; padding: 0 var(--nav2-pad, 20px);
     font: 500 12px/1 var(--font-label); letter-spacing: .06em; text-transform: uppercase; text-decoration: none;
@@ -468,7 +468,7 @@ main img, .card, .polaroid, .stack > *, .yt { border: 1px solid var(--img-border
   .nav2 .nav2-theme { display: grid; width: 36px; height: 36px; padding: 0; color: var(--fg); }
   /* Book a call: same button as the "See All Projects" one at the end of pages */
   .nav2-book {
-    display: inline-flex; align-items: center; gap: 6px; height: 42px; padding: 0 20px 0 22px; border-radius: 21px; border: 1px solid var(--muted); color: var(--fg);
+    display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 16px 0 18px; border-radius: 17px; border: 1px solid var(--muted); color: var(--fg);
     text-decoration: none; font: 500 12px/1 var(--font-label); letter-spacing: .06em; text-transform: uppercase; transition: background .25s, border-color .25s, color .25s;
   }
   .nav2-book svg { width: 12px; height: 12px; }
@@ -483,7 +483,7 @@ main img, .card, .polaroid, .stack > *, .yt { border: 1px solid var(--img-border
 }
 @media (min-width: 810px) and (max-width: 1023px) {
   html[data-nav="v2"] .topbar-inner { padding: 0 20px; }
-  .nav2-links { gap: 4px; }
+  .nav2-links { gap: 16px; }
   .nav2-links a { --nav2-pad: 12px; }
   .nav2-name { font-size: 16px; }
 }
