@@ -304,19 +304,17 @@
     });
   });
 
-  // auto-shuffle only the experiment that fills most of the screen (like Instagram autoplay)
-  var stacks = Array.prototype.slice.call(document.querySelectorAll('.stack'));
+  // auto-shuffle: take turns between the stacks that are mostly on screen, one per tick
+  var stacks = Array.prototype.slice.call(document.querySelectorAll('.stack')), turn = 0;
   if (stacks.length) setInterval(function () {
     if (document.hidden) return;
-    var best = null, bestArea = 0;
-    stacks.forEach(function (s) {
+    var seen = stacks.filter(function (s) {
       var r = s.getBoundingClientRect();
-      var w = Math.max(0, Math.min(r.right, innerWidth) - Math.max(r.left, 0));
       var h = Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0));
-      if (w * h > bestArea) { bestArea = w * h; best = s; }
+      return r.height && h / r.height > .6 && !s._paused();
     });
-    if (best && !best._paused()) best.click();
-  }, 2600);
+    if (seen.length) seen[turn++ % seen.length].click();
+  }, 1600);
 
   /* ---- YouTube: load the player only when clicked ---- */
   document.querySelectorAll('.yt').forEach(function (b) {
