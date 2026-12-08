@@ -10,6 +10,22 @@
     if (innerWidth !== lastW || !matchMedia('(pointer: coarse)').matches) { lastW = innerWidth; setSvh(); }
   });
 
+  /* phones: size the footer name so it always fits the green card exactly, whatever the phone's font settings */
+  var fitWordmark = function () {
+    var m = document.querySelector('.wordmark');
+    if (!m) return;
+    m.style.fontSize = '';
+    if (!matchMedia('(max-width: 809px)').matches) return;
+    var room = m.parentNode.clientWidth - parseFloat(getComputedStyle(m.parentNode).paddingLeft) - parseFloat(getComputedStyle(m.parentNode).paddingRight);
+    var r = document.createRange(); r.selectNodeContents(m);
+    var w = r.getBoundingClientRect().width;
+    if (w > 0) m.style.fontSize = (parseFloat(getComputedStyle(m).fontSize) * room / w * .985) + 'px';
+  };
+  fitWordmark();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitWordmark);
+  addEventListener('load', fitWordmark);
+  addEventListener('resize', fitWordmark);
+
   /* ---- Lenis smooth scrolling (mouse wheel / trackpad; touch stays native) ---- */
   var lenis = null;
   if (window.Lenis) {
