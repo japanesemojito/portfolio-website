@@ -453,23 +453,17 @@ main img, .card, .polaroid, .stack > *, .yt { border: 1px solid var(--img-border
   .nav2-name { justify-self: start; font: 400 18px/1 var(--font-pixel); letter-spacing: -.03em; text-decoration: none; }
   .nav2-links { display: flex; gap: 14px; margin: 0; padding: 0; list-style: none; }
   .nav2-links a {
-    position: relative; display: flex; align-items: center; height: 34px; padding: 0 20px;
+    position: relative; display: flex; align-items: center; height: 34px; padding: 0 var(--nav2-pad, 20px);
     font: 500 12px/1 var(--font-label); letter-spacing: .06em; text-transform: uppercase; text-decoration: none;
   }
-  /* pill outline that fills in from the bottom with a soft gradient edge on hover, and stays on the current page */
-  .nav2-links a::before {
-    content: ""; position: absolute; inset: 0; border: 1px solid currentColor; border-radius: 999px; pointer-events: none;
-    -webkit-mask-image: linear-gradient(to top, #000 40%, transparent 60%); mask-image: linear-gradient(to top, #000 40%, transparent 60%);
-    -webkit-mask-size: 100% 300%; mask-size: 100% 300%;
-    -webkit-mask-position: 0 0; mask-position: 0 0;
-    transition: -webkit-mask-position .45s cubic-bezier(.65, 0, .35, 1), mask-position .45s cubic-bezier(.65, 0, .35, 1);
+  /* underline that slides in from the left on hover and out to the right on leave, like the footer links;
+     it stays under the current page */
+  .nav2-links a::after {
+    content: ""; position: absolute; left: var(--nav2-pad, 20px); right: var(--nav2-pad, 20px); bottom: 9px; height: 1px;
+    background: currentColor; transform: scaleX(0); transform-origin: right center; transition: transform .5s cubic-bezier(.22, 1, .36, 1);
   }
-  .nav2-links a[aria-current="page"]::before, .nav2-links a:focus-visible::before { -webkit-mask-position: 0 100%; mask-position: 0 100%; }
-  .nav2-links a[aria-current="page"]::before { transition: none; }
+  .nav2-links a:hover::after, .nav2-links a:focus-visible::after, .nav2-links a[aria-current="page"]::after { transform: scaleX(1); transform-origin: left center; }
   .nav2-links a:focus-visible { outline: none; }
-  @media (hover: hover) {
-    .nav2-links a:hover::before { -webkit-mask-position: 0 100%; mask-position: 0 100%; transition-duration: .7s; }
-  }
   .nav2-end { justify-self: end; display: flex; align-items: center; gap: 6px; }
   .nav2 .nav2-theme { display: grid; width: 36px; height: 36px; padding: 0; color: var(--fg); }
   .nav2-book {
@@ -489,7 +483,7 @@ main img, .card, .polaroid, .stack > *, .yt { border: 1px solid var(--img-border
 @media (min-width: 810px) and (max-width: 1023px) {
   html[data-nav="v2"] .topbar-inner { padding: 0 20px; }
   .nav2-links { gap: 4px; }
-  .nav2-links a { padding: 0 12px; }
+  .nav2-links a { --nav2-pad: 12px; }
   .nav2-name { font-size: 16px; }
 }
 
