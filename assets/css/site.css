@@ -445,34 +445,30 @@ main img, .card, .polaroid, .stack > *, .yt { border: 1px solid var(--img-border
   html[data-nav="v2"] .topbar .back,
   html[data-nav="v2"] .topbar .menu,
   html[data-nav="v2"] .topbar .social { display: none; }
-  /* soft fade from the page colour so the links stay readable over scrolled content */
-  html[data-nav="v2"] .topbar::before {
-    content: ""; position: fixed; inset: 0 0 auto 0; height: 104px; z-index: -1; pointer-events: none;
-    background: linear-gradient(var(--bg) 35%, color-mix(in srgb, var(--bg) 70%, transparent) 65%, transparent);
-  }
   html[data-nav="v2"] .topbar-inner { max-width: none; padding: 0 32px; }
   html[data-nav="v2"] .nav2 {
     display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; width: 100%; height: 44px; color: var(--fg);
   }
   .nav2 a, .nav2 button { pointer-events: auto; }
   .nav2-name { justify-self: start; font: 400 18px/1 var(--font-pixel); letter-spacing: -.03em; text-decoration: none; }
-  .nav2-links { display: flex; gap: 2px; margin: 0; padding: 0; list-style: none; }
+  .nav2-links { display: flex; gap: 14px; margin: 0; padding: 0; list-style: none; }
   .nav2-links a {
-    position: relative; display: flex; align-items: center; height: 32px; padding: 0 16px;
+    position: relative; display: flex; align-items: center; height: 34px; padding: 0 20px;
     font: 500 12px/1 var(--font-label); letter-spacing: .06em; text-transform: uppercase; text-decoration: none;
   }
-  /* pill outline that draws itself around the title on hover, and stays on the current page */
-  .nav2-pill { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-  .nav2-pill rect {
-    fill: none; stroke: currentColor; stroke-width: 1; vector-effect: non-scaling-stroke;
-    stroke-dasharray: 1 1; stroke-dashoffset: 1;
-    transition: stroke-dashoffset .4s cubic-bezier(.65, 0, .35, 1);
+  /* pill outline that fills in from the bottom with a soft gradient edge on hover, and stays on the current page */
+  .nav2-links a::before {
+    content: ""; position: absolute; inset: 0; border: 1px solid currentColor; border-radius: 999px; pointer-events: none;
+    -webkit-mask-image: linear-gradient(to top, #000 40%, transparent 60%); mask-image: linear-gradient(to top, #000 40%, transparent 60%);
+    -webkit-mask-size: 100% 300%; mask-size: 100% 300%;
+    -webkit-mask-position: 0 0; mask-position: 0 0;
+    transition: -webkit-mask-position .45s cubic-bezier(.65, 0, .35, 1), mask-position .45s cubic-bezier(.65, 0, .35, 1);
   }
-  .nav2-links a[aria-current="page"] .nav2-pill rect { stroke-dashoffset: 0; transition: none; }
+  .nav2-links a[aria-current="page"]::before, .nav2-links a:focus-visible::before { -webkit-mask-position: 0 100%; mask-position: 0 100%; }
+  .nav2-links a[aria-current="page"]::before { transition: none; }
   .nav2-links a:focus-visible { outline: none; }
-  .nav2-links a:focus-visible .nav2-pill rect { stroke-dashoffset: 0; }
   @media (hover: hover) {
-    .nav2-links a:hover .nav2-pill rect { stroke-dashoffset: 0; transition-duration: .6s; }
+    .nav2-links a:hover::before { -webkit-mask-position: 0 100%; mask-position: 0 100%; transition-duration: .7s; }
   }
   .nav2-end { justify-self: end; display: flex; align-items: center; gap: 6px; }
   .nav2 .nav2-theme { display: grid; width: 36px; height: 36px; padding: 0; color: var(--fg); }
@@ -492,6 +488,7 @@ main img, .card, .polaroid, .stack > *, .yt { border: 1px solid var(--img-border
 }
 @media (min-width: 810px) and (max-width: 1023px) {
   html[data-nav="v2"] .topbar-inner { padding: 0 20px; }
-  .nav2-links a { padding: 0 10px; }
+  .nav2-links { gap: 4px; }
+  .nav2-links a { padding: 0 12px; }
   .nav2-name { font-size: 16px; }
 }
