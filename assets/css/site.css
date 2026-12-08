@@ -550,17 +550,17 @@ main img, .card, .polaroid, .stack > *, .yt { border: 1px solid var(--img-border
 @media (max-width: 809px) {
   /* intro fills the first screen, text centred in it */
   .hero { min-height: calc(100 * var(--svh, 1svh)); justify-content: center; padding: 80px var(--gutter) 40px; }
-  .projects { margin-top: 0; gap: 56px; }
-  .projects .row { gap: 56px; }
+  .projects { margin-top: 0; gap: 72px; }
+  .projects .row { gap: 72px; }
 
   /* project thumbnails: picture on top, title and line of text under it (not on the picture) */
   .projects .row .card { aspect-ratio: auto; height: auto; overflow: visible; border: 0; border-radius: 0; color: var(--fg); isolation: auto; }
   .card::after { display: none; }
   .card img { display: block; height: auto; aspect-ratio: 4 / 5; border: 1px solid var(--img-border); border-radius: 16px; }
   .card:hover img { transform: none; }
-  .card .info { position: static; padding-top: 14px; }
+  .card .info { position: static; display: block; padding-top: 20px; }
   .card .info .t-pixel { font-size: 22px; line-height: 1.2; }
-  .card .info p { font-size: 13px; margin-top: 4px; color: var(--muted); }
+  .card .info p { font-size: 15px; line-height: 1.35; margin-top: 6px; color: var(--muted); }
 
   /* case studies: the first picture is tall, about two thirds of the screen */
   .flow > .band:first-child .media { height: calc(68 * var(--svh, 1svh)); aspect-ratio: auto !important; object-fit: cover; }
@@ -571,7 +571,7 @@ main img, .card, .polaroid, .stack > *, .yt { border: 1px solid var(--img-border
   .footer-top { flex-direction: row-reverse; flex-wrap: nowrap; align-items: flex-start; }
   .footer-links { flex-direction: column; align-items: flex-start; gap: 14px; }
   .footer-links .roll { font-size: 13px; }
-  .wordmark { margin-top: 36px; text-align: left; font-size: calc((100vw - 52px) / 5.65); }
+  .wordmark { margin-top: 36px; text-align: left; overflow: visible; font-size: calc((100vw - 52px) / 5.65); }
 }
 @supports (corner-shape: squircle) {
   @media (max-width: 809px) {
