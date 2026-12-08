@@ -481,6 +481,8 @@ main img, .card, .polaroid, .stack > *, .yt { border: 1px solid var(--img-border
   }
   .home .nav2 { animation: drop-in .75s var(--spring-nav) 1.4s backwards; }
 }
+/* 120px between the middle titles on wide screens (80px gap + 20px padding each side), less where space is tight */
+@media (min-width: 1280px) { .nav2-links { gap: 80px; } }
 @media (min-width: 810px) and (max-width: 1023px) {
   html[data-nav="v2"] .topbar-inner { padding: 0 20px; }
   .nav2-links { gap: 16px; }
