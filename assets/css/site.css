@@ -492,7 +492,7 @@ main img, .card, .polaroid, .stack > *, .yt { border: 1px solid var(--img-border
 .info-page { max-width: calc(var(--page) + 2 * var(--gutter)); margin: 0 auto; padding: 180px var(--gutter) 40px; }
 .info-page .polaroid.info-photo { flex: none; height: 45vh; height: calc(45 * var(--svh, 1svh)); width: auto; max-width: 100%; aspect-ratio: 881 / 1200; margin: 0 auto 96px; border-radius: 5px; corner-shape: round; }
 .info-page .polaroid.info-photo img { border-radius: 5px; corner-shape: round; }
-.info-page .about-text { padding-top: 0; }
+.info-page .about-text { padding-top: 0; max-width: 540px; margin: 0 auto; }
 @media (max-width: 809px) {
   .info-page { padding: 120px 5vw 0; }
   .info-page .polaroid.info-photo { margin-bottom: 64px; }
