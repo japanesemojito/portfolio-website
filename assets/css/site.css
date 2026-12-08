@@ -229,7 +229,9 @@ html.locked body > :not(.gate) { visibility: hidden; }
 .stack > * { position: absolute; object-fit: cover; border-radius: 8px; box-shadow: 0 8px 28px rgba(0,0,0,.22); transition: transform .6s cubic-bezier(.2,.8,.2,1), z-index 0s .3s; }
 .stack:hover > :nth-last-child(2) { transform: var(--t) translate(-10px, -5px); }
 .stack:hover > :nth-last-child(3) { transform: var(--t) translate(10px, 5px); }
-.experiment .text { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.experiment .text { display: flex; flex-direction: column; gap: 4px; }
+main > .experiments:first-child { padding-top: 160px; }
+@media (max-width: 809px) { main > .experiments:first-child { padding-top: 110px; } }
 .experiment .t-pixel { font-size: 16px; line-height: 1.25; letter-spacing: -.01em; color: var(--fg); }
 .experiment .year { font: 300 14px/1.25 var(--font-sans); color: var(--muted); flex: none; }
 
