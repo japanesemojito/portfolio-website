@@ -466,17 +466,18 @@ main img, .card, .polaroid, .stack > *, .yt { border: 1px solid var(--img-border
   .nav2-links a:focus-visible { outline: none; }
   .nav2-end { justify-self: end; display: flex; align-items: center; gap: 6px; }
   .nav2 .nav2-theme { display: grid; width: 36px; height: 36px; padding: 0; color: var(--fg); }
+  /* Book a call: same button as the "See All Projects" one at the end of pages */
   .nav2-book {
-    display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 16px 0 18px; border-radius: 18px;
-    background: var(--fg); color: var(--bg); box-shadow: inset 0 0 0 1px var(--fg); text-decoration: none;
-    font: 500 12px/1 var(--font-label); letter-spacing: .06em; text-transform: uppercase;
-    transition: background-color .45s cubic-bezier(.22, 1, .36, 1), color .45s cubic-bezier(.22, 1, .36, 1);
+    display: inline-flex; align-items: center; gap: 6px; height: 42px; padding: 0 20px 0 22px; border-radius: 21px; border: 1px solid var(--muted); color: var(--fg);
+    text-decoration: none; font: 400 20px/1 var(--font-pixel); letter-spacing: -.02em; transition: background .25s, border-color .25s, color .25s;
   }
-  .nav2-book svg { width: 12px; height: 12px; transition: transform .45s cubic-bezier(.22, 1, .36, 1); }
+  .nav2-book svg { width: 16px; height: 16px; }
+  .nav2-book .rt { height: 24px; line-height: 24px; overflow: hidden; display: inline-block; }
+  .nav2-book .rt span { display: block; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
   @media (hover: hover) {
     .nav2 .nav2-theme:hover { background: var(--fg); color: var(--bg); }
-    .nav2-book:hover { background: transparent; color: var(--fg); }
-    .nav2-book:hover svg { transform: translate(2px, -2px); }
+    .nav2-book:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .nav2-book:hover .rt span { transform: translateY(-100%); }
   }
   .home .nav2 { animation: drop-in .75s var(--spring-nav) 1.4s backwards; }
 }
@@ -487,15 +488,14 @@ main img, .card, .polaroid, .stack > *, .yt { border: 1px solid var(--img-border
   .nav2-name { font-size: 16px; }
 }
 
-/* ---------- info page: photo centred, text below in the same 800px column as the case studies ---------- */
+/* ---------- info page: polaroid photo centred (same tilt hover as before), text below in the 800px column ---------- */
 .info-page { max-width: calc(var(--page) + 2 * var(--gutter)); margin: 0 auto; padding: 180px var(--gutter) 40px; }
-.info-photo { width: 240px; margin: 0 auto 56px; }
-main .info-photo img { width: 100%; height: auto; border-radius: 5px; corner-shape: round; filter: grayscale(1); }
-.info-text { color: var(--fg); }
-.info-text p { font: 300 16px/1.45 var(--font-sans); margin-bottom: 20px; }
+.info-page .polaroid.info-photo { flex: none; width: 276px; height: auto; aspect-ratio: 881 / 1200; margin: 0 auto 96px; border-radius: 5px; corner-shape: round; }
+.info-page .polaroid.info-photo img { border-radius: 5px; corner-shape: round; }
+.info-page .about-text { padding-top: 0; }
 @media (max-width: 809px) {
   .info-page { padding: 120px 5vw 0; }
-  .info-photo { width: 200px; margin-bottom: 40px; }
+  .info-page .polaroid.info-photo { width: min(276px, 100%); margin-bottom: 64px; }
 }
 
 /* theme toggle (Pikaicons): moon in light mode, sun in dark mode */
