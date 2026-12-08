@@ -20,6 +20,12 @@
       var phoneMenu = root.classList.contains('menu-open') && matchMedia('(max-width: 809px)').matches;
       if (root.classList.contains('locked') || phoneMenu) lenis.stop(); else lenis.start();
     };
+    // where a section should land: its layout position (ignoring entrance-animation transforms) minus its scroll-margin-top
+    var anchorY = function (el) {
+      var y = 0, n = el;
+      while (n) { y += n.offsetTop; n = n.offsetParent; }
+      return y - (parseFloat(getComputedStyle(el).scrollMarginTop) || 90);
+    };
     // same-page links (#projects, #info) glide there too; runs after the menu has closed
     document.addEventListener('click', function (e) {
       var a = e.target.closest('a[href*="#"]');
@@ -30,9 +36,16 @@
       if (!el) return;
       e.preventDefault();
       lenis.start();
-      lenis.scrollTo(el, { offset: -90 });
+      lenis.scrollTo(anchorY(el));
       history.replaceState(null, '', url.hash);
     });
+    if (location.hash.length > 1) {
+      var hashEl = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (hashEl) {
+        var toHash = function () { lenis.scrollTo(anchorY(hashEl), { immediate: true, force: true }); };
+        toHash();
+      }
+    }
     new MutationObserver(syncStop).observe(root, { attributes: true, attributeFilter: ['class'] });
     syncStop();
   }
