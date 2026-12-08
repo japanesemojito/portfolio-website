@@ -492,3 +492,14 @@ main img, .card, .polaroid, .stack > *, .yt { border: 1px solid var(--img-border
   .nav2-links a { padding: 0 12px; }
   .nav2-name { font-size: 16px; }
 }
+
+/* ---------- info page: photo centred, text below in the same 800px column as the case studies ---------- */
+.info-page { max-width: calc(var(--page) + 2 * var(--gutter)); margin: 0 auto; padding: 180px var(--gutter) 40px; }
+.info-photo { width: 240px; margin: 0 auto 56px; }
+main .info-photo img { width: 100%; height: auto; border-radius: 5px; corner-shape: round; filter: grayscale(1); }
+.info-text { color: var(--fg); }
+.info-text p { font: 300 16px/1.45 var(--font-sans); margin-bottom: 20px; }
+@media (max-width: 809px) {
+  .info-page { padding: 120px 5vw 0; }
+  .info-photo { width: 200px; margin-bottom: 40px; }
+}
