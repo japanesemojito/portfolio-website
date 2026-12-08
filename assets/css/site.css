@@ -506,3 +506,36 @@ main .info-photo img { width: 100%; height: auto; border-radius: 5px; corner-sha
   :root:not([data-theme="light"]) .theme-toggle .i-sun { display: inline; }
   :root:not([data-theme="light"]) .theme-toggle .i-moon { display: none; }
 }
+
+/* ---------- open phone menu: solid dark screen, brand top left, round close button top right,
+   big page links stacked in the middle, contact links and a divider with ©/Book a call at the bottom ---------- */
+.menu-copy { display: none; }
+@media (max-width: 809px) {
+  .menu-body, .menu.open .menu-body { background: #121212; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .menu-body > div {
+    min-height: 100%; display: grid; grid-template-columns: 1fr auto; grid-template-rows: 1fr auto auto;
+    padding: 72px 20px max(24px, env(safe-area-inset-bottom));
+  }
+  .menu-head { left: 20px; right: 20px; top: 14px; }
+  .menu.open .brand { padding: 0; }
+  .menu-links { grid-area: 1 / 1 / 2 / 3; align-self: center; border: 0; padding: 0; margin: 0 0 40px; }
+  .menu-links li { padding: 2px 0; }
+  .menu-links a { font-size: 48px; line-height: 1.12; letter-spacing: -.04em; }
+  .menu-contact { grid-area: 2 / 1 / 3 / 3; padding: 0 0 28px; }
+  .menu-contact p { display: none; }
+  .menu-contact a { width: fit-content; padding: 3px 0; font: 400 14px/1.3 var(--font-sans); }
+  .menu-contact svg { width: 12px; height: 12px; }
+  .menu-contact a[href^="mailto"] { margin-top: 14px; padding-bottom: 6px; border-bottom: 1px solid #fafafa; }
+  .menu-copy, .menu-body .book {
+    display: flex; align-items: center; margin: 0; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .15);
+    font: 400 12px/1 var(--font-sans); text-transform: uppercase; letter-spacing: .02em;
+  }
+  .menu-copy { grid-area: 3 / 1; color: rgba(250, 250, 250, .45); }
+  .menu-body .book { grid-area: 3 / 2; }
+  .menu-body .book { height: auto; justify-content: flex-end; gap: 5px; border-width: 1px 0 0; border-radius: 0; color: #fafafa; }
+  .menu-body .book:hover { background: none; color: #fafafa; }
+  /* round white close button with a minus, in place of the dots */
+  .menu.open .menu-toggle { position: relative; width: 36px; height: 36px; margin-right: 0; border-radius: 50%; background: #fafafa; color: #121212; }
+  .menu.open .menu-toggle svg { display: none; }
+  .menu.open .menu-toggle::after { content: ""; width: 14px; height: 1.5px; border-radius: 1px; background: currentColor; }
+}
