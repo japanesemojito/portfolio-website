@@ -160,7 +160,7 @@ p, h1, h2, h3, h4 { margin: 0; font-weight: inherit; }
 .marquee-track span { font: 400 13px/1 var(--font-sans); text-transform: uppercase; color: var(--muted); white-space: nowrap; padding-right: 24px; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
-.projects { max-width: calc(var(--wide) + 2 * var(--gutter)); margin: 120px auto 0; padding: 0 var(--gutter); display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 90px; }
+.projects { max-width: calc(var(--wide) + 2 * var(--gutter)); margin: 120px auto 0; padding: 0 var(--gutter); display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 200px; }
 .projects .row { display: flex; gap: 12px; }
 .card { position: relative; display: block; height: 450px; border-radius: 8px; overflow: hidden; text-decoration: none; color: #fafafa; isolation: isolate; }
 .card { --ease-out: cubic-bezier(.22, 1, .36, 1); }
@@ -354,6 +354,8 @@ html.locked body > :not(.gate) { visibility: hidden; }
 }
 @media (max-width: 809px) { .home .menu-head { animation: drop-in .75s var(--spring-nav) 1.4s backwards; } }
 .home .projects { animation: rise-in 1.2s cubic-bezier(.22, 1, .36, 1) 2.3s backwards; }
+/* opened straight at #projects (Projects link from another page): no rise, so it lands exactly 200px from the top */
+.hash-projects .home .projects { animation: none; }
 @media (hover: none) {
   .card .info > *, .card .info > p { opacity: 1; transform: none; }
   .card::after { opacity: 1; }
