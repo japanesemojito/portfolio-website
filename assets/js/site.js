@@ -275,12 +275,8 @@
 
   /* ---- archives: click a stack to bring the next image to the front ---- */
   document.querySelectorAll('.stack').forEach(function (stack) {
-    var paused = false;
     var slots = Array.prototype.map.call(stack.children, function (el) { return el.getAttribute('style'); }); // slot i = position i
-    stack.addEventListener('mouseenter', function () { paused = true; });
-    stack.addEventListener('mouseleave', function () { paused = false; });
     stack.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); stack.click(); } });
-    stack._paused = function () { return paused; };
     // show every image/video at its own aspect ratio, centred in its slot (no cropping)
     function place(el) {
       var i = Array.prototype.indexOf.call(stack.children, el);
@@ -299,22 +295,12 @@
       el.addEventListener(el.tagName === 'VIDEO' ? 'loadedmetadata' : 'load', function () { place(el); });
     });
     stack.addEventListener('click', function () {
+      stack.classList.add('moved');
       stack.insertBefore(stack.lastElementChild, stack.firstElementChild); // front one goes to the back
       Array.prototype.forEach.call(stack.children, place);
     });
   });
 
-  // auto-shuffle: take turns between the stacks that are mostly on screen, one per tick
-  var stacks = Array.prototype.slice.call(document.querySelectorAll('.stack')), turn = 0;
-  if (stacks.length) setInterval(function () {
-    if (document.hidden) return;
-    var seen = stacks.filter(function (s) {
-      var r = s.getBoundingClientRect();
-      var h = Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0));
-      return r.height && h / r.height > .6 && !s._paused();
-    });
-    if (seen.length) seen[turn++ % seen.length].click();
-  }, 1600);
 
   /* ---- YouTube: load the player only when clicked ---- */
   document.querySelectorAll('.yt').forEach(function (b) {
