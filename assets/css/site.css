@@ -647,3 +647,61 @@ html[data-home="v2"] .home .hero2 { animation: intro-in 2.2s cubic-bezier(.33, 1
 @media (min-width: 810px) {
   html:not([data-home="v2"]) .home .hero { min-height: calc(88 * var(--svh, 1svh) - 120px); }
 }
+
+/* ---------- phone pages matched to the Framer Phone breakpoint (2026-12-09) ----------
+   Case studies get their own phone layout (.pflow, generated from the Framer phone frames);
+   the desktop .flow is hidden on phones and .pflow is hidden on desktop. */
+.pflow { display: none; }
+@media (max-width: 809px) {
+  .case { padding-top: 180px; }
+  .case .flow { display: none; }
+  .pflow { display: flex; flex-direction: column; gap: 80px; margin-top: 80px; padding: 0; }
+  .pflow .pf-t { white-space: pre-line; }
+  .pflow .pf-t p + p { margin-top: 20px; }
+  .pflow h3.t-h { margin: 0; }
+  .pflow img, .pflow video { max-width: 100%; }
+  .pflow .pm-nb { border: 0; }
+  .pflow .pm-r0 { border-radius: 0; }
+  .pflow .pf-line { height: 1px; flex: none; }
+  .pflow .meta { align-self: stretch; flex-direction: column; gap: 32px; margin: 0; padding: 0; }
+  .pflow .meta > div { display: grid; grid-template-columns: 120px 1fr; gap: 40px; margin-left: 0 !important; width: 100% !important; }
+  .pflow .meta > div > :first-child { flex: none; }
+  .case ~ .site-footer, .site-footer { padding-top: 120px; }
+
+  /* home: 12px page edges, intro text 90% wide, Framer card sizes and spacing */
+  .home .hero { padding-left: 12px; padding-right: 12px; align-items: center; }
+  .home .hero .t-hero { width: 90%; }
+  .home .hero .marquee { width: 90%; margin-top: 32px; }
+  .home .projects { padding-left: 12px; padding-right: 12px; gap: 40px; }
+  .home .projects .row { gap: 40px; }
+  .home .card img { aspect-ratio: auto; height: calc((100vw - 24px) / var(--ar, .8) - 63px); width: 100%; object-fit: cover; border-radius: 12px; }
+  .home .card .info { padding-top: 12px; }
+  .home .card .info .t-pixel { font-size: 24px; }
+  .home .card .info p { font-size: 14px; line-height: 1.3; margin-top: 4px; }
+  .home .card[href*="atovio"] { --ar: .7; }
+  .home .card[href*="breakthrough"] { --ar: .79; }
+  .home .card[href*="senti"] { --ar: .72; }
+  .home .card[href*="mustard"] { --ar: .7; }
+  .home .card[href*="ceiling-fans"] { --ar: .77; }
+  .home .card[href*="3d-visualization"] { --ar: .65; }
+  .home .card[href*="sunfeast"] { --ar: .77; }
+
+  /* gallery: intro 200px down at the left edge, sections half a screen tall, reels fill the rest */
+  .page-intro:has(+ .gallery) { padding: 200px 12px 0; justify-content: flex-start; }
+  .page-intro:has(+ .gallery) .t-hero { width: 90%; text-align: left; }
+  .gallery { padding: 120px 0 160px; gap: 80px; }
+  .gallery > section { height: calc(50 * var(--svh, 1svh)); display: flex; flex-direction: column; }
+  .gallery .reel-head { width: 100%; max-width: none; margin: 0 0 20px; padding: 0 12px; gap: 40px; font-size: 14px; }
+  .gallery .reel { width: 100%; max-width: none; flex: 1; min-height: 0; padding-left: 12px; }
+  .gallery .reel-track { height: 100%; }
+  .gallery .reel-track img { height: 100%; border-radius: 0; }
+
+  /* footer (Framer "Variant 3"): 12px padding, 10px corners, links 20px apart, darker 40px grid */
+  .site-footer { padding-left: 12px; padding-right: 12px; padding-bottom: 12px; }
+  .footer-card { padding: 12px; border-radius: 10px; corner-shape: round;
+    background-image: linear-gradient(rgba(0,0,0,.15) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,.15) 1px, transparent 1px);
+    background-size: 40px 40px; }
+  .footer-links { gap: 20px; }
+  .copy { padding: 4px 12px; border-width: 1px; }
+  .wordmark { margin-top: 24px; line-height: 1; letter-spacing: -.09em; color: #fff; }
+}
