@@ -592,8 +592,8 @@ main img, .card, .polaroid, .stack > *, .yt { border: 1px solid var(--img-border
    ========================================================================== */
 .hero2 { display: none; }
 html[data-home="v2"] .home .hero { display: none; }
-html[data-home="v2"] .home .hero2 { display: block; padding: 150px 120px 0; text-align: center; }
-html[data-home="v2"] .hero2-name { margin: 0; font: 400 calc((100vw - 240px) / 7.2)/.9 var(--font-pixel); letter-spacing: -.05em; white-space: nowrap; color: var(--fg); }
+html[data-home="v2"] .home .hero2 { display: block; max-width: 1840px; margin: 0 auto; padding: 150px 120px 0; text-align: center; } /* content capped at 1600px (ultrawide screens) */
+html[data-home="v2"] .hero2-name { margin: 0; font: 400 calc(min(100vw - 240px, 1600px) / 7.2)/.9 var(--font-pixel); letter-spacing: -.05em; white-space: nowrap; color: var(--fg); }
 html[data-home="v2"] .hero2-name span { display: inline-block; }
 html[data-home="v2"] .hero2-cap { margin-top: 64px; font: 400 18px/1.4 "Inter", var(--font-sans); letter-spacing: -.01em; color: var(--fg); }
 html[data-home="v2"] .home .hero2 { animation: intro-in 2.2s cubic-bezier(.33, 1, .68, 1) .15s backwards; }
@@ -605,7 +605,7 @@ html[data-home="v2"] .home .hero2 { animation: intro-in 2.2s cubic-bezier(.33, 1
   html[data-home="v2"] .home .nav2-links { justify-self: start; margin-left: calc(-1 * var(--nav2-pad, 20px)); }
 
   /* thumbnails: two equal columns, full width; senti and 3D gallery span both */
-  html[data-home="v2"] .home .projects { max-width: none; margin-top: 100px; padding: 0 120px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  html[data-home="v2"] .home .projects { max-width: 1840px; margin-top: 100px; padding: 0 120px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
   html[data-home="v2"] .home .projects .row { display: contents; }
   html[data-home="v2"] .home .projects .card { flex: none !important; height: auto; aspect-ratio: 472 / 334; }
   html[data-home="v2"] .home .projects .row:first-child .card { aspect-ratio: 472 / 535; }
@@ -631,4 +631,13 @@ html[data-home="v2"] .home .hero2 { animation: intro-in 2.2s cubic-bezier(.33, 1
   html[data-home="v2"] .hero2-name { font-size: calc(90vw / 7.2); }
   html[data-home="v2"] .hero2-cap { margin-top: 28px; font-size: 15px; }
   html[data-home="v2"] .home .projects { margin-top: 72px; }
+}
+
+/* ---------- ultrawide screens (Neeraj, 2026-12-09): content on every page is at most 1600px wide, centred ----------
+   Full-width parts (navbar v2, home v2, archives grid) stop growing at 1600px of content plus their side padding,
+   so on very wide monitors the navbar edges line up with the content edges. Narrower parts (case studies,
+   gallery, footer) were already narrower than this. */
+.experiments { max-width: calc(1600px + 240px); }
+@media (min-width: 810px) {
+  html[data-nav="v2"] .topbar-inner { max-width: calc(1600px + 64px); }
 }
