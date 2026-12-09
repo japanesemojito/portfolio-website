@@ -185,6 +185,42 @@
     els.forEach(function (el) { io.observe(el); });
   } else { els.forEach(function (el) { el.classList.add('in'); }); }
 
+  /* ---- home v2: big name fills the width between the side margins exactly ---- */
+  var fitName = function () {
+    var h = document.querySelector('.hero2-name');
+    if (!h || root.dataset.home !== 'v2') return;
+    var span = h.firstElementChild;
+    h.style.fontSize = '';
+    var room = h.clientWidth, w = span.offsetWidth; // offsetWidth ignores the intro scale animation
+    if (room > 0 && w > 0) h.style.fontSize = (parseFloat(getComputedStyle(h).fontSize) * room / w) + 'px';
+  };
+  fitName();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitName);
+  addEventListener('load', fitName);
+  addEventListener('resize', fitName);
+
+  /* ---- home v2 cards: while hovered, the picture drifts a little toward the cursor (smoothed) ---- */
+  if (root.dataset.home === 'v2' && matchMedia('(hover: hover) and (min-width: 810px)').matches) {
+    document.querySelectorAll('.home .card').forEach(function (card) {
+      var img = card.querySelector('img');
+      if (!img) return;
+      var cur = { x: 0, y: 0 }, tgt = { x: 0, y: 0 }, raf = 0, MAX = 2.2; // percent of the picture size
+      var tick = function () {
+        cur.x += (tgt.x - cur.x) * .08; cur.y += (tgt.y - cur.y) * .08;
+        img.style.translate = cur.x.toFixed(3) + '% ' + cur.y.toFixed(3) + '%';
+        raf = (Math.abs(tgt.x - cur.x) + Math.abs(tgt.y - cur.y) > .002) ? requestAnimationFrame(tick) : 0;
+      };
+      var go = function () { if (!raf) raf = requestAnimationFrame(tick); };
+      card.addEventListener('mousemove', function (e) {
+        var r = card.getBoundingClientRect();
+        tgt.x = ((e.clientX - r.left) / r.width - .5) * 2 * MAX;
+        tgt.y = ((e.clientY - r.top) / r.height - .5) * 2 * MAX;
+        go();
+      });
+      card.addEventListener('mouseleave', function () { tgt.x = 0; tgt.y = 0; go(); });
+    });
+  }
+
   /* ---- home cards: arrow button follows the cursor ---- */
   document.querySelectorAll('.card').forEach(function (card) {
     var go = card.querySelector('.go');
