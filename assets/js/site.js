@@ -199,8 +199,8 @@
   addEventListener('load', fitName);
   addEventListener('resize', fitName);
 
-  /* ---- home v2 cards: while hovered, the picture drifts a little toward the cursor (smoothed) ---- */
-  if (root.dataset.home === 'v2' && matchMedia('(hover: hover) and (min-width: 810px)').matches) {
+  /* ---- home cards: while hovered, the picture drifts a little toward the cursor (smoothed) ---- */
+  if (matchMedia('(hover: hover) and (min-width: 810px)').matches) {
     document.querySelectorAll('.home .card').forEach(function (card) {
       var img = card.querySelector('img');
       if (!img) return;

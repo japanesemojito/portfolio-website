@@ -178,12 +178,11 @@ p, h1, h2, h3, h4 { margin: 0; font-weight: inherit; }
   .card:hover .info p { transition-delay: .06s; }
   .card:hover img { transform: scale(1.1); }
 }
-.card .go { position: absolute; left: 50%; top: 50%; z-index: 3; display: flex; align-items: center; gap: 10px; translate: -50% -50%; white-space: nowrap; font: 500 12px/1 "Inter", var(--font-sans); color: #fff; mix-blend-mode: difference; opacity: 0; transform: scale(.6); transition: opacity .3s ease, transform .4s cubic-bezier(.2, .8, .2, 1); pointer-events: none; }
-.card .go .plus { position: relative; width: 20px; height: 20px; transform: rotate(-90deg); transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
-.card .go .plus::before, .card .go .plus::after { content: ""; position: absolute; left: 50%; top: 50%; width: 20px; height: 1.5px; margin: -.75px 0 0 -10px; background: #fff; }
-.card .go .plus::after { transform: rotate(90deg); }
-.card:hover .go { opacity: 1; transform: none; }
-.card:hover .go .plus { transform: none; }
+/* cursor: the original red circle with an arrow (pill saying "*Under NDA" on NDA projects) follows the pointer */
+.card .go { position: absolute; left: 50%; top: 50%; z-index: 3; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; transform: scale(0); transition: transform .35s cubic-bezier(.2,.8,.2,1); pointer-events: none; }
+.card .go svg { width: 20px; height: 20px; }
+.card .go.go-nda { width: auto; height: 34px; margin: -17px 0 0 0; padding: 0 14px; border-radius: 17px; translate: -50% 0; white-space: nowrap; font: 400 13px/34px var(--font-sans); color: #fff; letter-spacing: .01em; }
+.card:hover .go { transform: scale(1); }
 .card .nda { position: absolute; right: 16px; top: 16px; z-index: 2; width: 24px; height: 24px; color: #fff; opacity: .9; }
 
 .about { max-width: calc(var(--wide) + 2 * var(--gutter)); margin: 0 auto; padding: 440px var(--gutter) 200px; display: flex; gap: 36px; justify-content: center; align-items: flex-start; scroll-margin-top: 60px; }
@@ -587,7 +586,7 @@ main img, .card, .polaroid, .stack > *, .yt { border: 1px solid var(--img-border
    Home v2 (2026-12-09, from Neeraj's clay-mcqueen reference): nav links on the left,
    name set huge across the page, short caption under it, thumbnails full width
    (120px side padding) in pairs with every third one across both columns.
-   Set by data-home on <html> in index.html: "v2" (this) or "v1" (the earlier intro
+   Set by data-home on <html> in index.html: "v1" (default again since 2026-12-09, Neeraj) or "v2" (the earlier intro
    text + marquee and 1000px grid). Add ?home=v1 or ?home=v2 to preview either.
    ========================================================================== */
 .hero2 { display: none; }
@@ -611,14 +610,14 @@ html[data-home="v2"] .home .hero2 { animation: intro-in 2.2s cubic-bezier(.33, 1
   html[data-home="v2"] .home .projects .row:first-child .card { aspect-ratio: 472 / 535; }
   html[data-home="v2"] .home .projects .card-wide { grid-column: 1 / -1; aspect-ratio: 969 / 685; }
 
-  /* hover boxes: rounded, smoky so they read on light pictures, title in Geist Pixel */
-  html[data-home="v2"] .home .card .info > *, html[data-home="v2"] .home .card .info .t-pixel, html[data-home="v2"] .home .card .info p {
+  /* hover boxes (both home versions): rounded, smoky so they read on light pictures, title in Geist Pixel */
+  .home .card .info > *, .home .card .info .t-pixel, .home .card .info p {
     padding: 9px 16px; border-radius: 999px; background: rgba(24, 24, 24, .42); -webkit-backdrop-filter: blur(20px) saturate(1.2); backdrop-filter: blur(20px) saturate(1.2);
   }
-  html[data-home="v2"] .home .card .info .t-pixel { font: 400 15px/18px var(--font-pixel); letter-spacing: -.02em; color: #fff; }
-  html[data-home="v2"] .home .card .info p { font: 500 12px/18px "Inter", var(--font-sans); color: rgba(255, 255, 255, .78); }
+  .home .card .info .t-pixel { font: 400 15px/18px var(--font-pixel); letter-spacing: -.02em; color: #fff; }
+  .home .card .info p { font: 500 12px/18px "Inter", var(--font-sans); color: rgba(255, 255, 255, .78); }
   /* the picture drifts a little toward the cursor while hovered (translate is set by site.js) */
-  html[data-home="v2"] .home .card img { will-change: transform, translate; }
+  .home .card img { will-change: transform, translate; }
 }
 @media (min-width: 810px) and (max-width: 1023px) {
   html[data-home="v2"] .home .hero2 { padding: 140px 40px 0; }
