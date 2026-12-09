@@ -640,3 +640,10 @@ html[data-home="v2"] .home .hero2 { animation: intro-in 2.2s cubic-bezier(.33, 1
 @media (min-width: 810px) {
   html[data-nav="v2"] .topbar-inner { max-width: calc(1600px + 64px); }
 }
+
+/* home v1 on desktop: the intro is 120px shorter so the first row of thumbnails starts at 88% of the
+   screen height (as on Framer) and peeks in on the first screen, instead of sitting just below it
+   behind the 120px gap from PR #15 (Neeraj saw an empty first screen on a tall monitor, 2026-12-09) */
+@media (min-width: 810px) {
+  html:not([data-home="v2"]) .home .hero { min-height: calc(88 * var(--svh, 1svh) - 120px); }
+}
