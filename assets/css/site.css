@@ -610,9 +610,9 @@ html[data-home="v2"] .home .hero2 { animation: intro-in 2.2s cubic-bezier(.33, 1
   html[data-home="v2"] .home .projects .row:first-child .card { aspect-ratio: 472 / 535; }
   html[data-home="v2"] .home .projects .card-wide { grid-column: 1 / -1; aspect-ratio: 969 / 685; }
 
-  /* hover boxes (both home versions): rounded, smoky so they read on light pictures, title in Geist Pixel */
+  /* hover boxes (both home versions): 8px corners (Neeraj, not pills), smoky so they read on light pictures, title in Geist Pixel */
   .home .card .info > *, .home .card .info .t-pixel, .home .card .info p {
-    padding: 9px 16px; border-radius: 999px; background: rgba(24, 24, 24, .42); -webkit-backdrop-filter: blur(20px) saturate(1.2); backdrop-filter: blur(20px) saturate(1.2);
+    padding: 9px 16px; border-radius: 8px; corner-shape: round; background: rgba(24, 24, 24, .42); -webkit-backdrop-filter: blur(20px) saturate(1.2); backdrop-filter: blur(20px) saturate(1.2);
   }
   .home .card .info .t-pixel { font: 400 15px/18px var(--font-pixel); letter-spacing: -.02em; color: #fff; }
   .home .card .info p { font: 500 12px/18px "Inter", var(--font-sans); color: rgba(255, 255, 255, .78); }
